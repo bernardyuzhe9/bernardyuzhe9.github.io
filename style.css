@@ -371,3 +371,13 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
 @media (max-width: 480px) { .dl { grid-template-columns: 96px 1fr; gap: 16px; padding: 18px; } }
 .cred-link + .cred-link { margin-left: 18px; }
 .badge-img[src$="huawei-hcip.png"], .badge-img[src$="huawei-hcia.png"], .badge-img[src$="matlab.png"] { border-radius: 50%; }
+
+/* ---- compact buttons ---- */
+.card-actions { gap: 10px; }
+@media (max-width: 640px) {
+  .card-actions { flex-wrap: nowrap; }
+  .card-actions { gap: 8px; }
+  .card-actions .btn { padding: 10px 13px; font-size: .84rem; white-space: nowrap; }
+  .dl .cta { gap: 8px; }
+  .dl .cta .btn { padding: 10px 16px; font-size: .88rem; }
+}

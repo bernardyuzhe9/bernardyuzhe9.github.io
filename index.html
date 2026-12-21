@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -382,7 +382,7 @@
   filters.forEach(btn => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     filters.forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-    certs.forEach(c => { c.hidden = f !== 'all' && c.dataset.issuer !== f; });
+    certs.forEach(c => { const show = f === 'all' || c.dataset.issuer === f; c.hidden = !show; c.style.display = show ? '' : 'none'; if (show) c.classList.add('in'); });
   }));
   const flip = document.querySelector('.flip');
   const toggle = () => flip.classList.toggle('flipped');

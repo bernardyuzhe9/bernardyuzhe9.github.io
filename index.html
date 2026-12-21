@@ -8,6 +8,7 @@
 <meta property="og:title" content="Bernard Ong Yuzhe — Solutions Architect at Huawei">
 <meta property="og:description" content="HCIP Cloud Service Solutions Architect · HCIA Cloud Service · AWS Cloud Practitioner · AWS AI Practitioner">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://bernardyuzhe9.github.io/img/avatar.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1220'/><path d='M14 44 L32 16 L50 44 Z' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linejoin='round'/><circle cx='32' cy='36' r='4' fill='%23f59e0b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +25,7 @@
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
+    <a href="#life">Life</a>
     <a href="#card">Name card</a>
     <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-small">Resume ↓</a>
   </nav>
@@ -33,12 +35,15 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow mono">// solutions_architect @ huawei</p>
+      <div class="hero-id">
+        <img src="img/avatar.jpg" alt="Bernard Ong Yuzhe" class="avatar" width="88" height="88">
+        <p class="eyebrow mono">// solutions_architect @ huawei</p>
+      </div>
       <h1>Bernard<br>Ong Yuzhe</h1>
       <p class="lead">Solutions Architect at <span class="hl">Huawei</span>, Malaysia. HCIP Cloud Service Solutions Architect, with AWS Cloud and AI Practitioner certifications and a background in software engineering.</p>
       <div class="cta">
         <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn">Download resume ↓</a>
-        <a href="#card" class="btn btn-ghost">Name card</a>
+        <a href="mailto:bernardyuzhe9@gmail.com" class="btn btn-ghost">Email me</a>
         <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
       </div>
     </div>
@@ -206,6 +211,10 @@
       <h2>Education</h2>
     </div>
     <div class="edu">
+      <figure class="edu-photo">
+        <img src="img/graduation.jpg" alt="Bernard at graduation, holding a Sunway University scroll" loading="lazy">
+        <figcaption class="mono">graduated · sunway university</figcaption>
+      </figure>
       <article class="edu-card">
         <p class="mono dim">Jan 2024 – Jan 2026</p>
         <h3>Sunway University</h3>
@@ -237,6 +246,20 @@
     </div>
   </section>
 
+  <!-- GALLERY -->
+  <section id="life" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// beyond_the_cloud</p>
+      <h2>Beyond the cloud</h2>
+    </div>
+    <div class="gallery">
+      <figure class="g g-alps"><img src="img/alps.jpg" alt="Bernard with arms outstretched in front of snowy Swiss Alps" loading="lazy"></figure>
+      <figure class="g g-bridge"><img src="img/lucerne-bridge.jpg" alt="Bernard on a bridge lined with Swiss flags" loading="lazy"></figure>
+      <figure class="g g-speak"><img src="img/speaking.jpg" alt="Bernard speaking into a microphone" loading="lazy"></figure>
+      <figure class="g g-sunset"><img src="img/sunset.jpg" alt="Sunset over an old town riverfront in Switzerland" loading="lazy"></figure>
+    </div>
+  </section>
+
   <!-- NAME CARD -->
   <section id="card" class="section namecard-sec">
     <div class="section-head center-head">
@@ -251,7 +274,7 @@
         <div class="nc nc-front" id="nc-front">
           <div class="nc-grid" aria-hidden="true"></div>
           <div class="nc-top">
-            <span class="logo-mark">B</span>
+            <img src="img/avatar.jpg" alt="" class="nc-avatar">
             <span class="mono nc-tag">solutions_architect</span>
           </div>
           <div class="nc-main">
@@ -271,6 +294,7 @@
           <div class="nc-back-body">
             <ul class="nc-lines">
               <li><span class="mono dim">loc</span>Malaysia</li>
+              <li><span class="mono dim">mail</span>bernardyuzhe9@gmail.com</li>
               <li><span class="mono dim">web</span>bernardyuzhe9.github.io</li>
               <li><span class="mono dim">in</span>linkedin.com/in/bernard-ong-yuzhe-661a60273</li>
             </ul>
@@ -283,6 +307,7 @@
 
     <div class="cta center card-actions">
       <a href="bernard-ong-yuzhe.vcf" download class="btn">Save contact ↓</a>
+      <a href="mailto:bernardyuzhe9@gmail.com" class="btn btn-ghost">Email me</a>
       <a href="Bernard-Ong-Yuzhe-Name-Card.png" download class="btn btn-ghost">Download name card ↓</a>
       <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-ghost">Download resume ↓</a>
       <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
@@ -302,7 +327,7 @@
   flip.addEventListener('click', toggle);
   flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
-  document.querySelectorAll('.section, .cert, .job, .edu-card, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.section, .cert, .job, .edu-card, .edu-photo, .g, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>
 </body>
 </html>

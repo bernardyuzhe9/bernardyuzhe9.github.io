@@ -10,7 +10,9 @@
   body { font-family: Inter, sans-serif; color: #1e293b; font-size: 8.9pt; line-height: 1.38; }
   h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0b1220; }
   a { color: #0369a1; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #0b1220; padding-bottom: 10px; margin-bottom: 14px; }
+  .photo { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; margin-right: 14px; }
+  .name { flex: 1; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid #0b1220; padding-bottom: 10px; margin-bottom: 14px; }
   h1 { font-size: 25pt; line-height: 1; letter-spacing: -.02em; }
   .title { font-size: 11.5pt; color: #0369a1; font-weight: 600; margin-top: 5px; }
   .contact { text-align: right; font-size: 8.8pt; color: #475569; line-height: 1.6; }
@@ -36,12 +38,14 @@
 </head>
 <body>
 <header>
-  <div>
+  <img src="img/avatar.jpg" alt="" class="photo">
+  <div class="name">
     <h1>Bernard Ong Yuzhe</h1>
     <div class="title">Solutions Architect · Huawei</div>
   </div>
   <div class="contact">
     Malaysia<br>
+    <a href="mailto:bernardyuzhe9@gmail.com">bernardyuzhe9@gmail.com</a><br>
     <a href="https://bernardyuzhe9.github.io">bernardyuzhe9.github.io</a><br>
     <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/">linkedin.com/in/bernard-ong-yuzhe-661a60273</a>
   </div>

@@ -420,3 +420,8 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
   .filter span { margin-left: 2px; }
   .cred-link + .cred-link { margin-left: 14px; }
 }
+
+/* ---- cert level + earned tags ---- */
+.cert-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 12px; }
+.cert-tags .earned-chip { margin: 0; }
+.level { display: inline-block; font-size: .74rem; font-weight: 600; color: var(--text); background: rgba(255, 255, 255, .06); border: 1px solid #34507f; padding: 2px 10px; border-radius: 999px; }

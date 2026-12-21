@@ -24,7 +24,8 @@
     <a href="#experience">Experience</a>
     <a href="#education">Education</a>
     <a href="#skills">Skills</a>
-    <a href="#contact" class="btn btn-small">Connect</a>
+    <a href="#card">Name card</a>
+    <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-small">Resume ↓</a>
   </nav>
 </header>
 
@@ -36,7 +37,8 @@
       <h1>Bernard<br>Ong Yuzhe</h1>
       <p class="lead">Solutions Architect at <span class="hl">Huawei</span>, Malaysia. HCIP Cloud Service Solutions Architect, with AWS Cloud and AI Practitioner certifications and a background in software engineering.</p>
       <div class="cta">
-        <a href="#experience" class="btn">View experience</a>
+        <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn">Download resume ↓</a>
+        <a href="#card" class="btn btn-ghost">Name card</a>
         <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
       </div>
     </div>
@@ -235,12 +237,55 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section contact">
-    <p class="eyebrow mono">// contact</p>
-    <h2>Let's connect.</h2>
-    <div class="cta center">
-      <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn">Connect on LinkedIn ↗</a>
+  <!-- NAME CARD -->
+  <section id="card" class="section namecard-sec">
+    <div class="section-head center-head">
+      <p class="eyebrow mono">// name_card</p>
+      <h2>Let's connect.</h2>
+      <p class="dim">Tap the card to flip it. Scan the QR code to open this website.</p>
+    </div>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Name card, click to flip">
+      <div class="flip-inner">
+        <!-- FRONT -->
+        <div class="nc nc-front" id="nc-front">
+          <div class="nc-grid" aria-hidden="true"></div>
+          <div class="nc-top">
+            <span class="logo-mark">B</span>
+            <span class="mono nc-tag">solutions_architect</span>
+          </div>
+          <div class="nc-main">
+            <h3>Bernard Ong Yuzhe</h3>
+            <p class="nc-role">Solutions Architect · <span>Huawei</span></p>
+          </div>
+          <div class="nc-certs mono">
+            <span class="c-hw">HCIP Cloud Service Solutions Architect</span>
+            <span class="c-hw">HCIA Cloud Service</span>
+            <span class="c-aws">AWS Cloud Practitioner</span>
+            <span class="c-aws">AWS AI Practitioner</span>
+          </div>
+        </div>
+        <!-- BACK -->
+        <div class="nc nc-back" id="nc-back">
+          <div class="nc-grid" aria-hidden="true"></div>
+          <div class="nc-back-body">
+            <ul class="nc-lines">
+              <li><span class="mono dim">loc</span>Malaysia</li>
+              <li><span class="mono dim">web</span>bernardyuzhe9.github.io</li>
+              <li><span class="mono dim">in</span>linkedin.com/in/bernard-ong-yuzhe-661a60273</li>
+            </ul>
+            <div class="nc-qr"><img src="qr.svg" alt="QR code linking to bernardyuzhe9.github.io" width="112" height="112"></div>
+          </div>
+          <p class="mono nc-foot">scan → bernardyuzhe9.github.io</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta center card-actions">
+      <a href="bernard-ong-yuzhe.vcf" download class="btn">Save contact ↓</a>
+      <a href="Bernard-Ong-Yuzhe-Name-Card.png" download class="btn btn-ghost">Download name card ↓</a>
+      <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-ghost">Download resume ↓</a>
+      <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
     </div>
   </section>
 </main>
@@ -252,6 +297,10 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const flip = document.querySelector('.flip');
+  const toggle = () => flip.classList.toggle('flipped');
+  flip.addEventListener('click', toggle);
+  flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.section, .cert, .job, .edu-card, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>

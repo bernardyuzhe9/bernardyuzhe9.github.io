@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ong;Bernard;Yuzhe;;
+FN:Bernard Ong Yuzhe
+ORG:Huawei
+TITLE:Solutions Architect
+ADR;TYPE=WORK:;;;;;;Malaysia
+URL:https://bernardyuzhe9.github.io
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/
+NOTE:HCIP Cloud Service Solutions Architect · HCIA Cloud Service · AWS Certified Cloud Practitioner · AWS Certified AI Practitioner
+END:VCARD

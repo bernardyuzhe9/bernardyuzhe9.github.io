@@ -381,3 +381,23 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
   .dl .cta { gap: 8px; }
   .dl .cta .btn { padding: 10px 16px; font-size: .88rem; }
 }
+
+/* ---- earned at huawei ---- */
+.section-note { color: var(--muted); max-width: 60ch; margin-top: 14px; font-size: 1.02rem; }
+.earned-chip { display: inline-block; font-size: .74rem; font-weight: 600; color: #fca5a5; background: rgba(239, 68, 68, .12); border: 1px solid rgba(239, 68, 68, .35); padding: 2px 10px; border-radius: 999px; margin: -6px 0 10px; }
+.earned { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
+.earned-title { font-size: .82rem; color: var(--amber); font-weight: 600; margin-bottom: 10px; }
+.earned-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.earned-list li { display: flex; align-items: center; gap: 10px; font-size: .92rem; }
+.earned-list img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.earned-list img[src$="huawei-hcip.png"], .earned-list img[src$="huawei-hcia.png"] { border-radius: 50%; }
+
+/* ---- APU framing ---- */
+.apu-lead { color: var(--text) !important; font-size: 1rem; margin-bottom: 12px !important; }
+.apu-lead b { color: var(--sky); font-weight: 600; }
+.tags.strong { margin-bottom: 18px; }
+.tags.strong span { border-color: rgba(56, 189, 248, .45); color: var(--sky); background: rgba(56, 189, 248, .08); }
+
+/* ---- resume only ---- */
+.downloads.single { grid-template-columns: minmax(0, 620px); }
+@media (max-width: 640px) { .earned-list { grid-template-columns: 1fr; } }

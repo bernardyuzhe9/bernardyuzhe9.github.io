@@ -430,3 +430,4 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
 .hw-title { font-size: 22px !important; }
 .hw-rule { stroke: #2b3a5c; stroke-width: 1; }
 .amber-link { stroke: var(--amber); }
+.lbl.tiny { font-size: 10px; }

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -48,57 +48,58 @@
 
     <!-- Career as an architecture diagram -->
     <figure class="diagram" aria-label="Career path drawn as an architecture diagram">
-      <svg viewBox="0 0 520 440" role="img" aria-label="Career path: APU, Texchem, Sunway University, MulahRewards, then Huawei, where four certifications were earned">
+      <svg viewBox="0 0 520 440" role="img" aria-label="Career path in Malaysia: APU, Texchem, Sunway and MulahRewards, then Huawei, where four certifications were earned">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
           <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
         </defs>
-        <text x="14" y="34" class="zone-label">before huawei</text>
+        <rect x="16" y="20" width="488" height="400" rx="16" class="zone"/>
+        <text x="32" y="44" class="zone-label">career.region = "Malaysia"</text>
+        <rect x="300" y="64" width="188" height="340" rx="12" class="zone zone-inner"/>
+        <text x="314" y="86" class="zone-label">cloud subnet · 2026</text>
 
-        <!-- path so far -->
-        <path d="M118 79 H140" class="link" marker-end="url(#arr)"/>
-        <path d="M246 79 H268" class="link" marker-end="url(#arr)"/>
-        <path d="M374 79 H396" class="link" marker-end="url(#arr)"/>
-        <path d="M450 108 V150" class="link" marker-end="url(#arr)"/>
+        <!-- links -->
+        <path d="M140 120 V176" class="link" marker-end="url(#arr)"/>
+        <path d="M140 236 V292" class="link" marker-end="url(#arr)"/>
+        <path d="M216 322 C 270 322, 270 245, 314 245" class="link" marker-end="url(#arr)"/>
 
-        <g class="node" style="--d:0s"><rect x="14" y="50" width="104" height="58" rx="11"/><text x="66" y="73" class="lbl-in">APU</text><text x="66" y="94" class="lbl">diploma · 2021</text></g>
-        <g class="node" style="--d:.12s"><rect x="142" y="50" width="104" height="58" rx="11"/><text x="194" y="73" class="lbl-in">Texchem</text><text x="194" y="94" class="lbl">dev · 2023</text></g>
-        <g class="node" style="--d:.24s"><rect x="270" y="50" width="104" height="58" rx="11"/><text x="322" y="73" class="lbl-in">Sunway</text><text x="322" y="94" class="lbl">degree · 2024</text></g>
-        <g class="node" style="--d:.36s"><rect x="398" y="50" width="104" height="58" rx="11"/><text x="450" y="73" class="lbl-in">MulahRewards</text><text x="450" y="94" class="lbl">data · 2025</text></g>
+        <!-- nodes -->
+        <g class="node" style="--d:0s"><rect x="64" y="64" width="152" height="56" rx="12"/><text x="140" y="86" class="lbl-in">APU</text><text x="140" y="106" class="lbl">diploma · 2021–23</text></g>
+        <g class="node" style="--d:.15s"><rect x="64" y="180" width="152" height="56" rx="12"/><text x="140" y="202" class="lbl-in">Texchem</text><text x="140" y="222" class="lbl">jr. developer · 2023</text></g>
+        <g class="node" style="--d:.3s"><rect x="64" y="296" width="152" height="56" rx="12"/><text x="140" y="318" class="lbl-in">Sunway · Mulah</text><text x="140" y="338" class="lbl">degree · data · 24–26</text></g>
 
-        <!-- Huawei, with the certifications inside it -->
-        <g class="node accent" style="--d:.5s">
-          <rect x="14" y="154" width="488" height="266" rx="14"/>
-          <text x="36" y="190" style="text-anchor:start" class="lbl-in hw-title">Huawei</text>
-          <text x="36" y="214" style="text-anchor:start" class="lbl">solutions architect · jun 2026 – present</text>
-          <line x1="36" y1="234" x2="480" y2="234" class="hw-rule"/>
-          <text x="36" y="256" style="text-anchor:start" class="zone-label">certifications earned in this role</text>
+        <!-- Huawei, with the certifications earned there inside it -->
+        <g class="node accent" style="--d:.45s">
+          <rect x="316" y="100" width="156" height="292" rx="12"/>
+          <text x="394" y="126" class="lbl-in">Huawei</text>
+          <text x="394" y="146" class="lbl">solutions architect</text>
+          <text x="394" y="161" class="lbl">jun 2026 – present</text>
+          <line x1="330" y1="176" x2="458" y2="176" class="hw-rule"/>
+          <text x="394" y="195" class="zone-label" style="text-anchor:middle">certs earned here</text>
 
-          <path d="M118 306 H162" class="link amber-link" marker-end="url(#arr2)"/>
-          <path d="M238 306 H282" class="link amber-link" marker-end="url(#arr2)"/>
-          <path d="M358 306 H402" class="link amber-link" marker-end="url(#arr2)"/>
+          <path d="M382 233 H404" class="link amber-link" marker-end="url(#arr2)"/>
+          <path d="M382 327 H404" class="link amber-link" marker-end="url(#arr2)"/>
+          <path d="M433 290 C 433 296, 355 292, 355 300" class="link amber-link" marker-end="url(#arr2)"/>
 
-          <image href="img/badges/aws-cloud-practitioner.png" x="52" y="272" width="68" height="68"/>
-          <image href="img/badges/aws-ai-practitioner.png" x="172" y="272" width="68" height="68"/>
-          <image href="img/badges/huawei-hcia.png" x="292" y="272" width="68" height="68"/>
-          <image href="img/badges/huawei-hcip.png" x="408" y="268" width="76" height="76"/>
+          <image href="img/badges/aws-cloud-practitioner.png" x="330" y="207" width="50" height="50"/>
+          <image href="img/badges/aws-ai-practitioner.png" x="408" y="207" width="50" height="50"/>
+          <image href="img/badges/huawei-hcia.png" x="331" y="302" width="48" height="48"/>
+          <image href="img/badges/huawei-hcip.png" x="407" y="300" width="52" height="52"/>
 
-          <text x="86" y="366" class="lbl-in sm">AWS Cloud</text><text x="86" y="384" class="lbl">jul 2026</text>
-          <text x="206" y="366" class="lbl-in sm">AWS AI</text><text x="206" y="384" class="lbl">aug 2026</text>
-          <text x="326" y="366" class="lbl-in sm">HCIA</text><text x="326" y="384" class="lbl">oct 2026</text>
-          <text x="446" y="366" class="lbl-in sm">HCIP</text><text x="446" y="384" class="lbl">nov 2026</text>
+          <text x="355" y="270" class="lbl-in sm">AWS Cloud</text><text x="355" y="283" class="lbl tiny">jul</text>
+          <text x="433" y="270" class="lbl-in sm">AWS AI</text><text x="433" y="283" class="lbl tiny">aug</text>
+          <text x="355" y="364" class="lbl-in sm">HCIA</text><text x="355" y="377" class="lbl tiny">oct</text>
+          <text x="433" y="364" class="lbl-in sm">HCIP</text><text x="433" y="377" class="lbl tiny">nov</text>
         </g>
 
         <!-- traffic dots -->
-        <circle r="4" class="pkt"><animateMotion dur="2s" repeatCount="indefinite" path="M118 79 H140"/></circle>
-        <circle r="4" class="pkt"><animateMotion dur="2s" begin=".4s" repeatCount="indefinite" path="M246 79 H268"/></circle>
-        <circle r="4" class="pkt"><animateMotion dur="2s" begin=".8s" repeatCount="indefinite" path="M374 79 H396"/></circle>
-        <circle r="4" class="pkt"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M450 108 V150"/></circle>
-        <circle r="4" class="pkt amber"><animateMotion dur="1.8s" begin=".2s" repeatCount="indefinite" path="M118 306 H162"/></circle>
-        <circle r="4" class="pkt amber"><animateMotion dur="1.8s" begin=".8s" repeatCount="indefinite" path="M238 306 H282"/></circle>
-        <circle r="4" class="pkt amber"><animateMotion dur="1.8s" begin="1.4s" repeatCount="indefinite" path="M358 306 H402"/></circle>
+        <circle r="4" class="pkt"><animateMotion dur="2.2s" repeatCount="indefinite" path="M140 120 V176"/></circle>
+        <circle r="4" class="pkt"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite" path="M140 236 V292"/></circle>
+        <circle r="4" class="pkt"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" path="M216 322 C 270 322, 270 245, 314 245"/></circle>
+        <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite" path="M382 233 H404"/></circle>
+        <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite" path="M382 327 H404"/></circle>
       </svg>
-      <figcaption class="mono">fig.1 — career path, with the certifications earned at huawei</figcaption>
+      <figcaption class="mono">fig.1 — career path, drawn as an architecture diagram</figcaption>
     </figure>
   </section>
 

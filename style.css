@@ -187,3 +187,71 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .node { opacity: 1; transform: none; animation: none; transition: none; }
 }
+
+/* ---- certifications ---- */
+.strip b { color: var(--sky); font-weight: 600; }
+.strip .num { text-transform: none; }
+.certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cert {
+  padding: 26px 28px; border-radius: var(--radius); background: var(--bg-2);
+  border: 1px solid var(--line); transition: transform .25s, border-color .25s;
+}
+.cert:hover { transform: translateY(-4px); border-color: var(--sky); }
+.cert.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(120deg, rgba(239, 68, 68, .12), rgba(17, 26, 46, 1) 55%);
+  border-color: rgba(239, 68, 68, .45);
+}
+.cert-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; font-size: .8rem; }
+.badge { font: 600 .78rem "JetBrains Mono"; padding: 5px 11px; border-radius: 8px; }
+.badge.huawei { background: rgba(239, 68, 68, .15); color: #f87171; }
+.badge.aws { background: rgba(245, 158, 11, .15); color: var(--amber); }
+.badge.matlab { background: rgba(56, 189, 248, .15); color: var(--sky); }
+.cert h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.cert.featured h3 { font-size: 1.45rem; }
+.issuer { color: var(--muted); font-size: .92rem; }
+.cred { color: var(--muted); font-size: .76rem; margin-top: 12px; word-break: break-all; }
+.cred-link { display: inline-block; margin-top: 12px; color: var(--sky); font-size: .9rem; font-weight: 500; }
+.cred-link:hover { text-decoration: underline; }
+
+/* ---- timeline ---- */
+.timeline { list-style: none; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 196px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--sky), var(--amber), var(--line)); }
+.job { display: grid; grid-template-columns: 170px 1fr; gap: 52px; padding-bottom: 48px; position: relative; }
+.job::before {
+  content: ""; position: absolute; left: 190px; top: 6px; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--sky);
+}
+.job.current::before { background: var(--sky); box-shadow: 0 0 0 6px rgba(56, 189, 248, .18); }
+.when { color: var(--muted); font-size: .85rem; text-align: right; padding-top: 2px; }
+.job.current .when { color: var(--sky); }
+.job-body h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.org { color: var(--amber); font-size: .92rem; margin-bottom: 14px; }
+.job-body > p:not(.org), .subrole p { color: var(--muted); margin-bottom: 14px; }
+.job-body ul { margin: 0 0 16px 18px; color: var(--muted); }
+.job-body ul li { margin-bottom: 4px; }
+.job-body ul li::marker { color: var(--sky); }
+.subrole { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); margin-bottom: 14px; }
+.subrole h4 { font-size: 1.05rem; margin-bottom: 8px; }
+.subrole h4 .mono { font-size: .78rem; font-weight: 400; }
+.job .tags span { font-size: .8rem; padding: 5px 11px; }
+
+/* ---- education ---- */
+.edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.edu-card { padding: 28px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
+.edu-card > .mono { font-size: .8rem; margin-bottom: 10px; }
+.edu-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.edu-card > p:not(.mono) { color: var(--muted); }
+.grade { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.grade .big { font: 700 2.4rem "Space Grotesk"; color: var(--sky); line-height: 1; }
+.award { font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: rgba(245, 158, 11, .14); color: var(--amber); }
+
+@media (max-width: 960px) {
+  .timeline::before { left: 6px; }
+  .job { grid-template-columns: 1fr; gap: 6px; padding-left: 36px; }
+  .job::before { left: 0; }
+  .when { text-align: left; }
+}
+@media (max-width: 640px) {
+  .certs, .edu { grid-template-columns: 1fr; }
+}

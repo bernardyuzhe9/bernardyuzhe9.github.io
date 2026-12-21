@@ -9,230 +9,370 @@
 <meta property="og:description" content="HCIP Cloud Service Solutions Architect · HCIA Cloud Service · AWS Cloud Practitioner · AWS AI Practitioner">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bernardyuzhe9.github.io/img/avatar.jpg">
-<link rel="icon" href="img/avatar.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1220'/><path d='M14 44 L32 16 L50 44 Z' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linejoin='round'/><circle cx='32' cy='36' r='4' fill='%23f59e0b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="grid-bg" aria-hidden="true"></div>
 
-<header class="top">
-  <a href="#" class="mark">Bernard Ong Yuzhe</a>
+<header class="nav">
+  <a href="#top" class="logo"><span class="logo-mark">B</span><span>bernard<span class="dim">.ong</span></span></a>
   <nav>
     <a href="#experience">Experience</a>
     <a href="#certifications">Certifications</a>
     <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+    <a href="#card">Contact</a>
+    <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-small">Resume ↓</a>
   </nav>
-  <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="pill">Resume</a>
 </header>
 
-<main>
+<main id="top">
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-text">
-      <p class="kicker">Solutions Architect at Huawei · Malaysia</p>
-      <h1>Bernard Ong&nbsp;Yuzhe</h1>
-      <p class="lede">Solutions Architect at Huawei, certified as a Huawei Cloud Service Solutions Architect (HCIP) and by AWS, with a background in software engineering, data analysis and web development.</p>
-      <div class="actions">
-        <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn">Download resume</a>
-        <a href="mailto:bernardyuzhe9@gmail.com" class="link">bernardyuzhe9@gmail.com</a>
+      <div class="hero-id">
+        <img src="img/avatar.jpg" alt="Bernard Ong Yuzhe" class="avatar" width="88" height="88">
+        <p class="eyebrow mono">// solutions_architect @ huawei</p>
       </div>
-      <dl class="facts">
-        <div><dt>Certifications</dt><dd>5</dd><p>HCIP, HCIA, two AWS, MATLAB</p></div>
-        <div><dt>Sunway University</dt><dd>3.67</dd><p>CGPA, Dean's List Award</p></div>
-        <div><dt>APU diploma</dt><dd>3.77</dd><p>CGPA, Software Engineering</p></div>
-      </dl>
+      <h1>Bernard<br>Ong Yuzhe</h1>
+      <p class="lead">Solutions Architect at <span class="hl">Huawei</span>, Malaysia. HCIP Cloud Service Solutions Architect, with AWS Cloud and AI Practitioner certifications and a background in software engineering.</p>
+      <div class="cta">
+        <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn">Download resume ↓</a>
+        <a href="mailto:bernardyuzhe9@gmail.com" class="btn btn-ghost">Email me</a>
+        <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      </div>
     </div>
-    <figure class="hero-photo">
-      <img src="img/graduation.jpg" alt="Bernard at his Sunway University graduation, holding up his scroll" width="900" height="1125">
+
+    <!-- Career as an architecture diagram -->
+    <figure class="diagram" aria-label="Career path drawn as an architecture diagram">
+      <svg viewBox="0 0 520 440" role="img">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
+        </defs>
+        <rect x="16" y="20" width="488" height="400" rx="16" class="zone"/>
+        <text x="32" y="44" class="zone-label">career.region = "Malaysia"</text>
+        <rect x="300" y="64" width="188" height="340" rx="12" class="zone zone-inner"/>
+        <text x="314" y="86" class="zone-label">cloud subnet · 2026</text>
+
+        <!-- links -->
+        <path d="M140 120 V176" class="link" marker-end="url(#arr)"/>
+        <path d="M140 236 V292" class="link" marker-end="url(#arr)"/>
+        <path d="M216 322 C 260 322, 260 220, 316 220" class="link" marker-end="url(#arr)"/>
+        <path d="M394 140 V186" class="link" marker-end="url(#arr)"/>
+        <path d="M394 254 V300" class="link" marker-end="url(#arr)"/>
+
+        <!-- nodes -->
+        <g class="node" style="--d:0s"><rect x="64" y="64" width="152" height="56" rx="12"/><text x="140" y="86" class="lbl-in">APU</text><text x="140" y="106" class="lbl">diploma · 2021–23</text></g>
+        <g class="node" style="--d:.15s"><rect x="64" y="180" width="152" height="56" rx="12"/><text x="140" y="202" class="lbl-in">Texchem</text><text x="140" y="222" class="lbl">jr. developer · 2023</text></g>
+        <g class="node" style="--d:.3s"><rect x="64" y="296" width="152" height="56" rx="12"/><text x="140" y="318" class="lbl-in">Sunway · Mulah</text><text x="140" y="338" class="lbl">degree · data · 24–26</text></g>
+        <g class="node" style="--d:.45s"><rect x="322" y="96" width="144" height="44" rx="10"/><text x="394" y="118" class="lbl-in sm">AWS CCP · AIP</text></g>
+        <g class="node accent" style="--d:.6s"><rect x="322" y="190" width="144" height="64" rx="12"/><text x="394" y="214" class="lbl-in">Huawei</text><text x="394" y="236" class="lbl">solutions architect</text></g>
+        <g class="node" style="--d:.75s"><rect x="322" y="304" width="144" height="44" rx="10"/><text x="394" y="326" class="lbl-in sm">HCIA → HCIP</text></g>
+
+        <!-- traffic dots -->
+        <circle r="4" class="pkt"><animateMotion dur="2.2s" repeatCount="indefinite" path="M140 120 V176"/></circle>
+        <circle r="4" class="pkt"><animateMotion dur="2.2s" begin=".5s" repeatCount="indefinite" path="M140 236 V292"/></circle>
+        <circle r="4" class="pkt"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" path="M216 322 C 260 322, 260 220, 316 220"/></circle>
+        <circle r="4" class="pkt amber"><animateMotion dur="1.8s" begin=".3s" repeatCount="indefinite" path="M394 140 V186"/></circle>
+        <circle r="4" class="pkt amber"><animateMotion dur="1.8s" begin="1.1s" repeatCount="indefinite" path="M394 254 V300"/></circle>
+      </svg>
+      <figcaption class="mono">fig.1 — career path, drawn as an architecture diagram</figcaption>
     </figure>
   </section>
 
-  <section id="experience" class="band">
-    <h2>Experience</h2>
-    <div class="rows">
-      <article class="row">
-        <p class="when">Jun 2026 – Present</p>
+  <!-- STATS STRIP -->
+  <section class="strip">
+    <div><span class="num">certifications</span><b>5</b> incl. HCIP &amp; AWS</div>
+    <div><span class="num">current role</span>Solutions Architect · Huawei</div>
+    <div><span class="num">sunway university</span>CGPA <b>3.67</b> · Dean's List</div>
+    <div><span class="num">apu diploma</span>CGPA <b>3.77</b></div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// downloads</p>
+      <h2>Resume &amp; name card</h2>
+    </div>
+    <div class="downloads">
+      <article class="dl">
+        <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="dl-thumb"><img src="img/resume-preview.png" alt="Preview of Bernard's one-page resume" loading="lazy"></a>
         <div>
+          <p class="mono">PDF · 1 page · A4</p>
+          <h3>Resume</h3>
+          <p>Certifications, experience, education and skills on one page.</p>
+          <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn">Download resume ↓</a>
+        </div>
+      </article>
+      <article class="dl">
+        <a href="Bernard-Ong-Yuzhe-Name-Card.png" download class="dl-thumb card-thumb"><img src="Bernard-Ong-Yuzhe-Name-Card.png" alt="Preview of Bernard's name card, front and back" loading="lazy"></a>
+        <div>
+          <p class="mono">PNG · front &amp; back</p>
+          <h3>Name card</h3>
+          <p>Digital name card with QR code. Or save my details straight to your phone.</p>
+          <div class="cta">
+            <a href="Bernard-Ong-Yuzhe-Name-Card.png" download class="btn">Download card ↓</a>
+            <a href="bernard-ong-yuzhe.vcf" download class="btn btn-ghost">Save contact ↓</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// licenses_&amp;_certifications</p>
+      <h2>Certified across Huawei Cloud and AWS</h2>
+    </div>
+    <div class="certs">
+      <article class="cert featured">
+        <img src="img/badges/huawei-hcip.png" alt="HCIP Cloud Service Solutions Architect badge" class="badge-img" width="110" height="110" loading="lazy">
+        <div class="cert-text">
+          <div class="cert-top"><span class="badge huawei">HCIP</span><span class="mono dim">Nov 2026 – Nov 2029</span></div>
+          <h3>Huawei Certified ICT Professional — Cloud Service Solutions Architect</h3>
+          <p class="issuer">Huawei</p>
+          <p class="mono cred">ID 010202602495810459171409</p>
+          <a class="cred-link" href="certs/hcip-cloud-service-solutions-architect.jpg" target="_blank" rel="noopener">View certificate ↗</a>
+        </div>
+      </article>
+      <article class="cert">
+        <img src="img/badges/huawei-hcia.png" alt="HCIA Cloud Service badge" class="badge-img" width="110" height="110" loading="lazy">
+        <div class="cert-text">
+          <div class="cert-top"><span class="badge huawei">HCIA</span><span class="mono dim">Oct 2026 – Oct 2029</span></div>
+          <h3>Huawei Certified ICT Associate — Cloud Service</h3>
+          <p class="issuer">Huawei</p>
+          <p class="mono cred">ID 010102601495810455291409</p>
+          <a class="cred-link" href="certs/hcia-cloud-service.jpg" target="_blank" rel="noopener">View certificate ↗</a>
+        </div>
+      </article>
+      <article class="cert">
+        <img src="img/badges/aws-ai-practitioner.png" alt="AWS Certified AI Practitioner badge" class="badge-img" width="110" height="110" loading="lazy">
+        <div class="cert-text">
+          <div class="cert-top"><span class="badge aws">AWS</span><span class="mono dim">Aug 2026 – Aug 2029</span></div>
+          <h3>AWS Certified AI Practitioner</h3>
+          <p class="issuer">Amazon Web Services (AWS)</p>
+          <a class="cred-link" href="https://www.credly.com/badges/a46d3b06-0bf1-4775-b933-13dea898c93f" target="_blank" rel="noopener">Show credential ↗</a>
+        </div>
+      </article>
+      <article class="cert">
+        <img src="img/badges/aws-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner badge" class="badge-img" width="110" height="110" loading="lazy">
+        <div class="cert-text">
+          <div class="cert-top"><span class="badge aws">AWS</span><span class="mono dim">Jul 2026 – Jul 2029</span></div>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p class="issuer">Amazon Web Services (AWS)</p>
+          <a class="cred-link" href="https://www.credly.com/badges/6cad8795-6a08-48e4-8783-33026a596170" target="_blank" rel="noopener">Show credential ↗</a>
+        </div>
+      </article>
+      <article class="cert">
+        <img src="img/badges/matlab.png" alt="MATLAB Onramp badge" class="badge-img" width="110" height="110" loading="lazy">
+        <div class="cert-text">
+          <div class="cert-top"><span class="badge matlab">MATLAB</span><span class="mono dim">Jun 2025</span></div>
+          <h3>MATLAB Onramp</h3>
+          <p class="issuer">MATLAB Coding</p>
+          <a class="cred-link" href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=de33e521-cdb0-4788-90a0-eff1485f71fd" target="_blank" rel="noopener">Show credential ↗</a>
+          <a class="cred-link" href="certs/matlab-onramp.jpg" target="_blank" rel="noopener">View certificate ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// experience</p>
+      <h2>Experience</h2>
+    </div>
+
+    <ol class="timeline">
+      <li class="job current">
+        <div class="when mono">Jun 2026 – Present</div>
+        <div class="job-body">
           <h3>Solutions Architect</h3>
-          <p class="org">Huawei · Full-time · Malaysia, on-site</p>
-          <p class="skills">High-Level Design, Cloud Computing</p>
+          <p class="org">Huawei · Full-time · Malaysia · On-site</p>
+          <div class="tags"><span>High-Level Design</span><span>Cloud Computing</span></div>
         </div>
-      </article>
+      </li>
 
-      <article class="row">
-        <p class="when">Jan – Apr 2025</p>
-        <div>
+      <li class="job">
+        <div class="when mono">Jan 2025 – Apr 2025</div>
+        <div class="job-body">
           <h3>Customer Success Data Analyst</h3>
-          <p class="org">MulahRewards · Internship · Subang Jaya, Selangor</p>
+          <p class="org">MulahRewards · Internship · Subang Jaya, Selangor · On-site</p>
           <p>Analyzed customer data using Google Sheets to uncover trends and insights, ensuring data-driven decision-making. Designed visually engaging slide decks linked with Excel data for accurate and impactful reporting. Automated repetitive daily tasks using Make.com, improving efficiency and workflow optimization. Utilized Apps Script and SQL to enhance data processing and streamline operations.</p>
-          <p class="skills">Apps Script, SQL, Google Workspace, Make.com, Data Visualization</p>
+          <ul>
+            <li>Analyzed customer data using Google Sheets to identify trends and insights.</li>
+            <li>Created visually compelling, data-driven slide decks with real-time updates from Excel.</li>
+            <li>Automated repetitive daily tasks using Make.com to improve efficiency.</li>
+            <li>Optimized workflows to enhance customer success strategies.</li>
+          </ul>
+          <div class="tags"><span>Apps Script</span><span>SQL</span><span>Google Workspace</span><span>Make.com</span><span>Data Visualization</span><span>Google Sheets</span></div>
         </div>
-      </article>
+      </li>
 
-      <article class="row">
-        <p class="when">Aug – Nov 2023</p>
-        <div>
+      <li class="job">
+        <div class="when mono">Aug 2023 – Nov 2023</div>
+        <div class="job-body">
           <h3>Junior Software Developer</h3>
-          <p class="org">Texchem Group · Internship · Subang Jaya, Selangor</p>
+          <p class="org">Texchem Group · Internship · Subang Jaya, Selangor · On-site</p>
+          <p>Handled daily software maintenance for all Sushi King restaurant outlets, keeping systems running smoothly and fixing technical issues. Redesigned the payroll system to automatically calculate salaries for part-time waiters across all outlets in Malaysia. Improved the front-end design for Hoshino Coffee restaurant, making the interface more user-friendly and visually consistent.</p>
           <ul>
             <li>Performed daily software maintenance for all Sushi King restaurant outlets.</li>
-            <li>Redesigned the payroll algorithm to automatically calculate salaries for part-time waiters across all outlets in Malaysia.</li>
+            <li>Redesigned the payroll algorithm to automate part-time salary calculations.</li>
             <li>Conducted bug fixes and troubleshooting to ensure system stability.</li>
             <li>Developed and improved front-end designs for Hoshino Coffee restaurant.</li>
           </ul>
-          <p class="skills">PHP, Python, HTML/CSS/JS, Metabase, cPanel, AnyDesk</p>
+          <div class="tags"><span>PHP</span><span>Python</span><span>HTML/CSS/JS</span><span>Metabase</span><span>cPanel</span><span>AnyDesk</span><span>Software Maintenance</span><span>Software Project Management</span></div>
         </div>
-      </article>
+      </li>
 
-      <article class="row">
-        <p class="when">Dec 2021 – Jan 2024</p>
-        <div>
-          <h3>Asia Pacific University of Technology and Innovation</h3>
-          <p class="org">APU / APIIT · Part-time · Greater Kuala Lumpur</p>
-          <div class="sub">
-            <h4>Web and Social Media Coordinator <span>Feb 2023 – Jan 2024 · Remote</span></h4>
-            <p>Managed website updates for all club and society information, ensuring content remained accurate, engaging and up to date. Responded promptly to student inquiries across social media platforms and maintained a strong digital presence to enhance student engagement.</p>
-            <p class="skills">Wix, Instagram, Facebook, Google Workspace</p>
+      <li class="job">
+        <div class="when mono">Dec 2021 – Jan 2024<br><span class="dim">2 yrs 2 mos</span></div>
+        <div class="job-body">
+          <h3>Asia Pacific University of Technology and Innovation (APU / APIIT)</h3>
+          <p class="org">Part-time · Greater Kuala Lumpur</p>
+
+          <div class="subrole">
+            <h4>Web and Social Media Coordinator <span class="mono dim">· Feb 2023 – Jan 2024 · Remote</span></h4>
+            <p>Managed website updates for all club and society information, ensuring content remained accurate, engaging, and up to date. Responded promptly to student inquiries across social media platforms, providing clear and helpful guidance. Maintained a strong digital presence to enhance student engagement and organizational communication.</p>
+            <div class="tags"><span>Wix</span><span>Instagram</span><span>Facebook</span><span>Google Workspace</span><span>Web Content Management</span><span>Social Media Management</span></div>
           </div>
-          <div class="sub">
-            <h4>Event Project Manager <span>Dec 2021 – Jan 2023 · On-site</span></h4>
-            <p>Oversaw and coordinated all external and internal campus events across multiple departments. Managed audiovisual setups, IT services, venue layouts and catering, and worked with stakeholders to meet each event's requirements.</p>
-            <p class="skills">Microsoft Office, Google Workspace, Project Management, Logistics Management</p>
+
+          <div class="subrole">
+            <h4>Event Project Manager <span class="mono dim">· Dec 2021 – Jan 2023 · On-site</span></h4>
+            <p>Oversaw and coordinated all external and internal campus events, ensuring seamless execution across multiple departments. Managed logistical arrangements, including audiovisual setups, IT services, and venue layouts. Worked closely with catering teams to provide tailored food services and collaborated with various stakeholders to meet unique event requirements.</p>
+            <div class="tags"><span>Microsoft Office</span><span>Google Workspace</span><span>Project Management</span><span>Logistics Management</span></div>
           </div>
         </div>
-      </article>
-    </div>
+      </li>
+    </ol>
   </section>
 
-  <section id="certifications" class="band tint">
-    <h2>Certifications</h2>
-    <div class="certs">
-      <article class="cert lead">
-        <img src="img/badges/huawei-hcip.png" alt="HCIP Cloud Service badge" loading="lazy">
-        <div>
-          <h3>Huawei Certified ICT Professional — Cloud Service Solutions Architect</h3>
-          <p class="org">Huawei · Nov 2026 – Nov 2029</p>
-          <p class="id">Certificate no. 010202602495810459171409</p>
-          <a href="certs/hcip-cloud-service-solutions-architect.jpg" target="_blank" rel="noopener">View certificate</a>
-        </div>
-      </article>
-      <article class="cert">
-        <img src="img/badges/huawei-hcia.png" alt="HCIA Cloud Service badge" loading="lazy">
-        <div>
-          <h3>Huawei Certified ICT Associate — Cloud Service</h3>
-          <p class="org">Huawei · Oct 2026 – Oct 2029</p>
-          <p class="id">Certificate no. 010102601495810455291409</p>
-          <a href="certs/hcia-cloud-service.jpg" target="_blank" rel="noopener">View certificate</a>
-        </div>
-      </article>
-      <article class="cert">
-        <img src="img/badges/aws-ai-practitioner.png" alt="AWS Certified AI Practitioner badge" loading="lazy">
-        <div>
-          <h3>AWS Certified AI Practitioner</h3>
-          <p class="org">Amazon Web Services · Aug 2026 – Aug 2029</p>
-          <a href="https://www.credly.com/badges/a46d3b06-0bf1-4775-b933-13dea898c93f" target="_blank" rel="noopener">Verify on Credly</a>
-        </div>
-      </article>
-      <article class="cert">
-        <img src="img/badges/aws-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner badge" loading="lazy">
-        <div>
-          <h3>AWS Certified Cloud Practitioner</h3>
-          <p class="org">Amazon Web Services · Jul 2026 – Jul 2029</p>
-          <a href="https://www.credly.com/badges/6cad8795-6a08-48e4-8783-33026a596170" target="_blank" rel="noopener">Verify on Credly</a>
-        </div>
-      </article>
-      <article class="cert">
-        <img src="img/badges/matlab.png" alt="MATLAB logo" loading="lazy">
-        <div>
-          <h3>MATLAB Onramp</h3>
-          <p class="org">MathWorks · Jun 2025</p>
-          <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=de33e521-cdb0-4788-90a0-eff1485f71fd" target="_blank" rel="noopener">View certificate</a>
-        </div>
-      </article>
+  <!-- EDUCATION -->
+  <section id="education" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// education</p>
+      <h2>Education</h2>
     </div>
-  </section>
-
-  <section id="education" class="band">
-    <h2>Education</h2>
     <div class="edu">
-      <article>
-        <p class="when">Jan 2024 – Jan 2026</p>
+      <figure class="edu-photo">
+        <img src="img/graduation.jpg" alt="Bernard at graduation, holding a Sunway University scroll" loading="lazy">
+        <figcaption class="mono">graduated · sunway university</figcaption>
+      </figure>
+      <article class="edu-card">
+        <p class="mono dim">Jan 2024 – Jan 2026</p>
         <h3>Sunway University</h3>
         <p>Software Engineer, Information Technology</p>
-        <p class="gpa"><b>3.67</b> CGPA · Dean's List Award</p>
+        <div class="grade"><span class="big">3.67</span><span class="mono dim">CGPA</span><span class="award">🏅 Dean's List Award</span></div>
+        <div class="tags"><span>Software Project Management</span></div>
       </article>
-      <article>
-        <p class="when">Jul 2021 – Dec 2023</p>
-        <h3>Asia Pacific University of Technology and Innovation</h3>
+      <article class="edu-card">
+        <p class="mono dim">Jul 2021 – Dec 2023</p>
+        <h3>Asia Pacific University of Technology and Innovation (APU / APIIT)</h3>
         <p>Diploma, Computer Software Engineering</p>
-        <p class="gpa"><b>3.77</b> CGPA</p>
+        <div class="grade"><span class="big">3.77</span><span class="mono dim">CGPA</span></div>
+        <div class="tags"><span>Web Development</span><span>Web Design</span></div>
       </article>
     </div>
-
-    <h2 class="h2-gap">Skills</h2>
-    <dl class="skillset">
-      <div><dt>Cloud and architecture</dt><dd>High-Level Design, Cloud Computing, Cloud Services, Huawei Cloud, Amazon Web Services, AI and ML on AWS</dd></div>
-      <div><dt>Software</dt><dd>Python, PHP, SQL, Apps Script, HTML/CSS/JS, Web Development, Web Design, Software Maintenance</dd></div>
-      <div><dt>Data and automation</dt><dd>Data Visualization, Google Sheets, Make.com, Metabase</dd></div>
-      <div><dt>Management</dt><dd>Software Project Management, Project Management, Logistics Management, Web Content Management, Social Media Management</dd></div>
-    </dl>
   </section>
 
-  <section class="strip" aria-label="Photos">
-    <img src="img/alps.jpg" alt="Bernard with arms outstretched in front of the Swiss Alps" loading="lazy">
-    <img src="img/speaking.jpg" alt="Bernard speaking into a microphone" loading="lazy">
-    <img src="img/sunset.jpg" alt="Sunset over an old town riverfront in Switzerland" loading="lazy">
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// skills</p>
+      <h2>Skills &amp; tools</h2>
+    </div>
+    <div class="stack">
+      <div class="stack-group"><h4 class="mono">cloud &amp; architecture</h4><div class="tags"><span>High-Level Design</span><span>Cloud Computing</span><span>Cloud Services</span><span>Huawei Cloud</span><span>Amazon Web Services (AWS)</span><span>AI and ML on AWS</span></div></div>
+      <div class="stack-group"><h4 class="mono">software</h4><div class="tags"><span>Python</span><span>PHP</span><span>SQL</span><span>Apps Script</span><span>HTML/CSS/JS</span><span>Web Development</span><span>Web Design</span><span>Software Maintenance</span></div></div>
+      <div class="stack-group"><h4 class="mono">data &amp; automation</h4><div class="tags"><span>Data Visualization</span><span>Google Sheets</span><span>Make.com</span><span>Metabase</span></div></div>
+      <div class="stack-group"><h4 class="mono">management</h4><div class="tags"><span>Software Project Management</span><span>Project Management</span><span>Logistics Management</span><span>Web Content Management</span><span>Social Media Management</span></div></div>
+    </div>
   </section>
 
-  <section id="contact" class="band contact">
-    <div class="contact-text">
-      <h2>Get in touch</h2>
-      <p>The quickest way to reach me is by email. You can also save my details to your phone, or download my resume and name card.</p>
-      <a href="mailto:bernardyuzhe9@gmail.com" class="email">bernardyuzhe9@gmail.com</a>
-      <ul class="files">
-        <li><a href="Bernard-Ong-Yuzhe-Resume.pdf" download>Resume</a><span>PDF, one page</span></li>
-        <li><a href="Bernard-Ong-Yuzhe-Name-Card.png" download>Name card</a><span>PNG, front and back</span></li>
-        <li><a href="bernard-ong-yuzhe.vcf" download>Save contact</a><span>Adds me to your phone</span></li>
-        <li><a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener">LinkedIn</a><span>Full profile</span></li>
-      </ul>
+  <!-- GALLERY -->
+  <section id="life" class="section">
+    <div class="section-head">
+      <p class="eyebrow mono">// beyond_the_cloud</p>
+      <h2>Beyond the cloud</h2>
+    </div>
+    <div class="gallery">
+      <figure class="g g-alps"><img src="img/alps.jpg" alt="Bernard with arms outstretched in front of snowy Swiss Alps" loading="lazy"></figure>
+      <figure class="g g-bridge"><img src="img/lucerne-bridge.jpg" alt="Bernard on a bridge lined with Swiss flags" loading="lazy"></figure>
+      <figure class="g g-speak"><img src="img/speaking.jpg" alt="Bernard speaking into a microphone" loading="lazy"></figure>
+      <figure class="g g-sunset"><img src="img/sunset.jpg" alt="Sunset over an old town riverfront in Switzerland" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- NAME CARD -->
+  <section id="card" class="section namecard-sec">
+    <div class="section-head center-head">
+      <p class="eyebrow mono">// name_card</p>
+      <h2>Let's connect.</h2>
+      <p class="dim">Tap the card to flip it. Scan the QR code to open this website.</p>
     </div>
 
-    <div class="card-wrap">
-      <button class="flip" type="button" aria-label="Name card. Press to turn over.">
-        <span class="face front" id="nc-front">
-          <img src="img/avatar.jpg" alt="" class="nc-photo">
-          <span class="nc-certs">HCIP Cloud Service Solutions Architect<br>HCIA Cloud Service<br>AWS Cloud Practitioner · AWS AI Practitioner</span>
-          <span class="nc-name">Bernard Ong Yuzhe</span>
-          <span class="nc-role">Solutions Architect, Huawei</span>
-        </span>
-        <span class="face back" id="nc-back">
-          <span class="nc-lines">
-            <span>bernardyuzhe9@gmail.com</span>
-            <span>bernardyuzhe9.github.io</span>
-            <span>linkedin.com/in/bernard-ong-yuzhe-661a60273</span>
-            <span>Malaysia</span>
-          </span>
-          <img src="qr.svg" alt="QR code for bernardyuzhe9.github.io" class="nc-qr">
-        </span>
-      </button>
-      <p class="hint">Tap the card to turn it over.</p>
+    <div class="flip" tabindex="0" role="button" aria-label="Name card, click to flip">
+      <div class="flip-inner">
+        <!-- FRONT -->
+        <div class="nc nc-front" id="nc-front">
+          <div class="nc-grid" aria-hidden="true"></div>
+          <div class="nc-top">
+            <img src="img/avatar.jpg" alt="" class="nc-avatar">
+            <span class="mono nc-tag">solutions_architect</span>
+          </div>
+          <div class="nc-main">
+            <h3>Bernard Ong Yuzhe</h3>
+            <p class="nc-role">Solutions Architect · <span>Huawei</span></p>
+          </div>
+          <div class="nc-certs mono">
+            <span class="c-hw">HCIP Cloud Service Solutions Architect</span>
+            <span class="c-hw">HCIA Cloud Service</span>
+            <span class="c-aws">AWS Cloud Practitioner</span>
+            <span class="c-aws">AWS AI Practitioner</span>
+          </div>
+        </div>
+        <!-- BACK -->
+        <div class="nc nc-back" id="nc-back">
+          <div class="nc-grid" aria-hidden="true"></div>
+          <div class="nc-back-body">
+            <ul class="nc-lines">
+              <li><span class="mono dim">loc</span>Malaysia</li>
+              <li><span class="mono dim">mail</span>bernardyuzhe9@gmail.com</li>
+              <li><span class="mono dim">web</span>bernardyuzhe9.github.io</li>
+              <li><span class="mono dim">in</span>linkedin.com/in/bernard-ong-yuzhe-661a60273</li>
+            </ul>
+            <div class="nc-qr"><img src="qr.svg" alt="QR code linking to bernardyuzhe9.github.io" width="112" height="112"></div>
+          </div>
+          <p class="mono nc-foot">scan → bernardyuzhe9.github.io</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta center card-actions">
+      <a href="mailto:bernardyuzhe9@gmail.com" class="btn">Email me</a>
+      <a href="bernard-ong-yuzhe.vcf" download class="btn btn-ghost">Save contact ↓</a>
+      <a href="https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <span>© <span id="yr">2026</span> Bernard Ong Yuzhe</span>
-  <span>Solutions Architect, Huawei · Malaysia</span>
+<footer class="footer mono">
+  <span>© <span id="yr"></span> Bernard Ong Yuzhe</span>
+  <span class="dim">Solutions Architect · Huawei · Malaysia</span>
 </footer>
 
 <script>
-{
   document.getElementById('yr').textContent = new Date().getFullYear();
   const flip = document.querySelector('.flip');
-  flip.addEventListener('click', () => flip.classList.toggle('turned'));
-}
+  const toggle = () => flip.classList.toggle('flipped');
+  flip.addEventListener('click', toggle);
+  flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.section, .cert, .job, .edu-card, .edu-photo, .g, .dl, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>
 </body>
 </html>

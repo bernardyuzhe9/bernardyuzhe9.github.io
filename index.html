@@ -117,8 +117,14 @@
       <h2>Certified across Huawei Cloud and AWS</h2>
       <p class="section-note">HCIP, HCIA and both AWS certifications were earned while working as a Solutions Architect at Huawei, within six months of joining.</p>
     </div>
+    <div class="filters" role="group" aria-label="Filter certifications">
+      <button type="button" class="filter active" data-filter="all" aria-pressed="true">All <span>5</span></button>
+      <button type="button" class="filter" data-filter="huawei" aria-pressed="false">Huawei <span>2</span></button>
+      <button type="button" class="filter" data-filter="aws" aria-pressed="false">AWS <span>2</span></button>
+      <button type="button" class="filter" data-filter="matlab" aria-pressed="false">MATLAB <span>1</span></button>
+    </div>
     <div class="certs">
-      <article class="cert featured">
+      <article class="cert featured" data-issuer="huawei">
         <img src="img/badges/huawei-hcip.png" alt="HCIP Cloud Service Solutions Architect badge" class="badge-img" width="110" height="110" loading="lazy">
         <div class="cert-text">
           <div class="cert-top"><span class="badge huawei">HCIP</span><span class="mono dim">Nov 2026 – Nov 2029</span></div>
@@ -129,7 +135,7 @@
           <a class="cred-link" href="certs/hcip-cloud-service-solutions-architect.jpg" target="_blank" rel="noopener">View certificate ↗</a>
         </div>
       </article>
-      <article class="cert">
+      <article class="cert" data-issuer="huawei">
         <img src="img/badges/huawei-hcia.png" alt="HCIA Cloud Service badge" class="badge-img" width="110" height="110" loading="lazy">
         <div class="cert-text">
           <div class="cert-top"><span class="badge huawei">HCIA</span><span class="mono dim">Oct 2026 – Oct 2029</span></div>
@@ -140,7 +146,7 @@
           <a class="cred-link" href="certs/hcia-cloud-service.jpg" target="_blank" rel="noopener">View certificate ↗</a>
         </div>
       </article>
-      <article class="cert">
+      <article class="cert" data-issuer="aws">
         <img src="img/badges/aws-ai-practitioner.png" alt="AWS Certified AI Practitioner badge" class="badge-img" width="110" height="110" loading="lazy">
         <div class="cert-text">
           <div class="cert-top"><span class="badge aws">AWS</span><span class="mono dim">Aug 2026 – Aug 2029</span></div>
@@ -150,7 +156,7 @@
           <a class="cred-link" href="https://www.credly.com/badges/a46d3b06-0bf1-4775-b933-13dea898c93f" target="_blank" rel="noopener">Show credential ↗</a>
         </div>
       </article>
-      <article class="cert">
+      <article class="cert" data-issuer="aws">
         <img src="img/badges/aws-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner badge" class="badge-img" width="110" height="110" loading="lazy">
         <div class="cert-text">
           <div class="cert-top"><span class="badge aws">AWS</span><span class="mono dim">Jul 2026 – Jul 2029</span></div>
@@ -160,7 +166,7 @@
           <a class="cred-link" href="https://www.credly.com/badges/6cad8795-6a08-48e4-8783-33026a596170" target="_blank" rel="noopener">Show credential ↗</a>
         </div>
       </article>
-      <article class="cert">
+      <article class="cert" data-issuer="matlab">
         <img src="img/badges/matlab.png" alt="MATLAB Onramp badge" class="badge-img" width="110" height="110" loading="lazy">
         <div class="cert-text">
           <div class="cert-top"><span class="badge matlab">MATLAB</span><span class="mono dim">Jun 2025</span></div>
@@ -371,6 +377,13 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  const filters = document.querySelectorAll('.filter');
+  const certs = document.querySelectorAll('.cert[data-issuer]');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filters.forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    certs.forEach(c => { c.hidden = f !== 'all' && c.dataset.issuer !== f; });
+  }));
   const flip = document.querySelector('.flip');
   const toggle = () => flip.classList.toggle('flipped');
   flip.addEventListener('click', toggle);

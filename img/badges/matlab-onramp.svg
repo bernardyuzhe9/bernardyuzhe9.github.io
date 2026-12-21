@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0076a8"/><stop offset="1" stop-color="#0b3a5c"/></linearGradient></defs>
+  <polygon points="170,8 310,89 310,251 170,332 30,251 30,89" fill="#e5e7eb"/>
+  <polygon points="170,22 298,96 298,244 170,318 42,244 42,96" fill="url(#g)"/>
+  <text x="170" y="92" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#ffffff" opacity=".9">MATLAB ACADEMY</text>
+  <line x1="92" y1="112" x2="248" y2="112" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <text x="170" y="178" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Onramp</text>
+  <text x="170" y="214" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff">MATLAB</text>
+  <text x="170" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff">Self-paced course</text>
+  <line x1="92" y1="258" x2="248" y2="258" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="120" y="270" width="100" height="6" rx="3" fill="#f59e0b"/>
+</svg>

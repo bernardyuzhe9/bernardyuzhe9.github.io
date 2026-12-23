@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
     <a href="#certifications">Certifications</a>
     <a href="#education">Education</a>
     <a href="#card">Contact</a>
+    <button type="button" class="pal-open-btn" aria-label="Open command palette"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13 L17.5 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="pal-key">Ctrl K</span></button>
     <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-small">Resume ↓</a>
   </nav>
 </header>
@@ -110,6 +111,22 @@
     <div><span class="num">current role</span>Solutions Architect · Huawei</div>
     <div><span class="num">sunway university</span>CGPA <b>3.67</b> · Dean's List</div>
     <div><span class="num">apu diploma</span>CGPA <b>3.77</b></div>
+  </section>
+
+  <!-- LIVE STATUS -->
+  <section class="status" id="status" aria-label="Live status">
+    <div class="st-head">
+      <span class="st-dot" aria-hidden="true"></span>
+      <span class="mono">bernard.ong</span>
+      <span class="mono dim">status:</span><b class="st-ok">operational</b>
+      <span class="mono dim st-region">region: Malaysia (UTC+8)</span>
+    </div>
+    <div class="st-grid">
+      <div class="st-tile"><p class="st-label">Days as Solutions Architect</p><p class="st-val"><span data-k="sa">0</span></p><p class="st-note">at Huawei since Jun 2026</p></div>
+      <div class="st-tile"><p class="st-label">Career uptime</p><p class="st-val"><span data-k="career">0</span><small> yrs</small></p><p class="st-note"><span data-k="career-days"></span> since Dec 2021</p></div>
+      <div class="st-tile"><p class="st-label">Certifications active</p><p class="st-val">5<small> / 5</small></p><p class="st-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></p><p class="st-note">Huawei and AWS valid to 2029</p></div>
+      <div class="st-tile"><p class="st-label">Local time · Malaysia</p><p class="st-val mono"><span data-k="clock">--:--:--</span></p><p class="st-note" data-k="clock-note"></p></div>
+    </div>
   </section>
 
   <!-- DOWNLOADS -->
@@ -408,6 +425,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script src="career3d.js?v=18" defer></script>
 <script src="buddy.js?v=4" defer></script>
+<script src="features.js?v=2" defer></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const filters = document.querySelectorAll('.filter');

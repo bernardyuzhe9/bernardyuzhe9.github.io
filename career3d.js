@@ -184,6 +184,8 @@
   }
   let dir = 1;
   const baseDist = camera.position.distanceTo(target);
+  const baseSph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(target));
+  let azC = baseSph.theta, mode = '';
 
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -192,9 +194,20 @@
     labels.setSize(w, h);
     camera.aspect = w / h;
     // pull back on narrow screens so the whole scene fits
-    const want = w < 520 ? baseDist * 1.16 : baseDist;
-    const off = camera.position.clone().sub(target);
-    camera.position.copy(target).add(off.setLength(want));
+    // tall screens (phones): turn the view so the path runs diagonally up the screen
+    const full = fig.classList.contains('full');
+    const portrait = w / h < 0.95;
+    const m = (portrait ? 'p' + Math.round(w / h * 20) : w < 520 ? 'n' : 'w') + (full ? 'f' : '');
+    if (m !== mode) {
+      mode = m;
+      const sph = baseSph.clone();
+      if (portrait) { sph.theta -= Math.PI / 2; sph.phi -= 0.12; sph.radius = baseDist * Math.max(1.18, 0.7 / (w / h)); }
+      else if (w < 520) sph.radius = baseDist * 1.16;
+      azC = sph.theta;
+      scene.fog.near = sph.radius - 2; scene.fog.far = sph.radius + 18;
+      camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(sph));
+      if (controls) { controls.minAzimuthAngle = azC - 0.7; controls.maxAzimuthAngle = azC + 0.7; controls.update(); }
+    }
     camera.updateProjectionMatrix();
     render();
   }
@@ -217,7 +230,7 @@
     if (controls) {
       // sway back and forth inside the allowed range
       const az = controls.getAzimuthalAngle();
-      if (az > 0.32) dir = -1; else if (az < -0.32) dir = 1;
+      if (az > azC + 0.3) dir = -1; else if (az < azC - 0.3) dir = 1;
       controls.autoRotateSpeed = 0.35 * dir;
       controls.update();
     }
@@ -226,6 +239,15 @@
   }
 
   new ResizeObserver(size).observe(host);
+  const exp = host.querySelector('.scene-expand');
+  function setFull(on) {
+    fig.classList.toggle('full', on);
+    document.documentElement.classList.toggle('scene-open', on);
+    if (exp) { exp.textContent = on ? 'Close' : 'Expand'; exp.setAttribute('aria-expanded', on); }
+    mode = ''; size();
+  }
+  if (exp) exp.addEventListener('click', () => setFull(!fig.classList.contains('full')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && fig.classList.contains('full')) setFull(false); });
   fig.classList.add('is-3d');
   size();
 

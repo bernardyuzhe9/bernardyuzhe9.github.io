@@ -36,7 +36,17 @@
           </g>
           <ellipse cx="19" cy="42.5" rx="3" ry="1.8" fill="#fda4af" opacity=".8"/>
           <ellipse cx="43" cy="42.5" rx="3" ry="1.8" fill="#fda4af" opacity=".8"/>
-          <path d="M28 42.5 Q31 45.5 34 42.5" fill="none" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="mouth-smile" d="M28 42.5 Q31 45.5 34 42.5" fill="none" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse class="mouth-o" cx="31" cy="44" rx="2" ry="2.4" fill="#0b1220"/>
+          <g class="eyes-happy" fill="none" stroke="#0b1220" stroke-width="1.8" stroke-linecap="round">
+            <path d="M21.5 38 Q24.5 34 27.5 38"/><path d="M34.5 38 Q37.5 34 40.5 38"/>
+          </g>
+          <g class="eyes-swirl" fill="none" stroke="#0b1220" stroke-width="1.3" stroke-linecap="round">
+            <path d="M24.5 37 m-0.8 0 a0.8 0.8 0 1 1 1.6 0 a1.6 1.6 0 1 1 -3.2 0 a2.4 2.4 0 1 1 4.8 0"/>
+            <path d="M37.5 37 m-0.8 0 a0.8 0.8 0 1 1 1.6 0 a1.6 1.6 0 1 1 -3.2 0 a2.4 2.4 0 1 1 4.8 0"/>
+          </g>
+          <g class="eyes-wide"><circle cx="24.5" cy="37" r="4" fill="#fff" stroke="#0b1220" stroke-width="1.4"/><circle cx="24.5" cy="37" r="1.6" fill="#0b1220"/>
+            <circle cx="37.5" cy="37" r="4" fill="#fff" stroke="#0b1220" stroke-width="1.4"/><circle cx="37.5" cy="37" r="1.6" fill="#0b1220"/></g>
         </g>
       </svg>`;
     document.body.appendChild(el);
@@ -139,7 +149,7 @@
       clearTimeout(idleT);
       if (reduce) return;
       idleT = setTimeout(() => {
-        if (!cur || busy || !alive) return;
+        if (!cur || busy || !alive || reacting) return;
         const r = Math.random();
         if (r < .65) runTo(cur.x1 + Math.random() * (cur.x2 - cur.x1));
         else if (r < .85) { el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 500); rest(); }
@@ -161,10 +171,57 @@
       if (p) jumpTo(p);
     }
 
+    /* click reactions */
+    const ICON = {
+      heart: '<svg viewBox="0 0 20 18"><path d="M10 17 C2 11 0 7 2.5 4 C5 1 8.5 2 10 5 C11.5 2 15 1 17.5 4 C20 7 18 11 10 17Z" fill="#fb7185"/></svg>',
+      star: '<svg viewBox="0 0 20 20"><path d="M10 1 L12.6 7.2 L19 7.6 L14 11.8 L15.6 18.4 L10 14.8 L4.4 18.4 L6 11.8 L1 7.6 L7.4 7.2Z" fill="#fbbf24"/></svg>',
+      drop: '<svg viewBox="0 0 12 18"><path d="M6 1 C6 1 1 8 1 11.5 A5 5 0 0 0 11 11.5 C11 8 6 1 6 1Z" fill="#7dd3fc"/></svg>',
+      spark: '<svg viewBox="0 0 20 20"><path d="M10 0 L11.6 8.4 L20 10 L11.6 11.6 L10 20 L8.4 11.6 L0 10 L8.4 8.4Z" fill="#fcd34d"/></svg>',
+      note: '<svg viewBox="0 0 16 20"><path d="M6 15 A3.5 3 0 1 1 6 14.9 L6 2 L15 0 L15 12 A3.5 3 0 1 1 15 11.9 L15 4 L8 5.5 L8 15" fill="#a78bfa"/></svg>'
+    };
+    function fx(kind, n, opts) {
+      opts = opts || {};
+      for (let i = 0; i < n; i++) {
+        const f = document.createElement('span');
+        f.className = 'pet-fx fx-' + (opts.motion || 'rise');
+        f.innerHTML = ICON[kind];
+        f.style.setProperty('--dx', ((Math.random() - .5) * (opts.spread || 50)).toFixed(0) + 'px');
+        f.style.setProperty('--dl', (i * (opts.gap || 90)) + 'ms');
+        f.style.setProperty('--sz', (opts.size || 12) + (Math.random() * 5 | 0) + 'px');
+        el.appendChild(f);
+        setTimeout(() => f.remove(), 1600 + i * (opts.gap || 90));
+      }
+    }
+    const reactions = {
+      love() { el.classList.add('r-hop', 'f-happy'); fx('heart', 5); return 900; },
+      spin() { el.classList.add('r-spin', 'f-happy'); fx('spark', 3, { spread: 60 }); return 800; },
+      flip() { el.classList.add('r-flip', 'f-wow'); fx('star', 3, { spread: 70 }); return 900; },
+      rain() { el.classList.add('r-shiver'); fx('drop', 7, { motion: 'fall', spread: 34, gap: 70, size: 7 }); return 1200; },
+      zap() { el.classList.add('r-zap', 'f-wow'); fx('spark', 6, { motion: 'burst', spread: 80, gap: 25, size: 9 }); return 900; },
+      shy() { el.classList.add('r-shy', 'f-happy'); return 1100; },
+      dance() { el.classList.add('r-dance', 'f-happy'); fx('note', 4, { spread: 60, gap: 160 }); return 1400; },
+      dizzy() { el.classList.add('r-dizzy', 'f-dizzy'); fx('star', 5, { motion: 'orbit', gap: 0, size: 8 }); return 1700; }
+    };
+    const order = ['love', 'spin', 'flip', 'rain', 'zap', 'shy', 'dance'];
+    let last = '', clicks = [], reactT = 0, reacting = false;
+    function clearReact() {
+      el.className = el.className.split(' ').filter(c => !/^(r-|f-)/.test(c)).join(' ');
+      reacting = false;
+    }
     el.addEventListener('click', () => {
       if (busy) return;
-      el.classList.add('happy');
-      setTimeout(() => el.classList.remove('happy'), 700);
+      const now = Date.now();
+      clicks = clicks.filter(t => now - t < 1800); clicks.push(now);
+      let name;
+      if (clicks.length >= 4) { name = 'dizzy'; clicks = []; }
+      else { do { name = order[Math.random() * order.length | 0]; } while (name === last); }
+      last = name;
+      clearTimeout(reactT); clearTimeout(idleT); clearReact();
+      void el.offsetWidth;
+      reacting = true;
+      const ms = reduce ? 600 : reactions[name]();
+      if (reduce) el.classList.add('f-happy');
+      reactT = setTimeout(() => { clearReact(); rest(); }, ms);
     });
 
     const blink = setInterval(() => {

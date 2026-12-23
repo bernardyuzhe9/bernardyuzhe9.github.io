@@ -57,16 +57,19 @@
   const panel = document.getElementById('status');
   if (panel) {
     const joined = new Date(2026, 5, 1);          // Solutions Architect at Huawei since June 2026
-    const firstJob = new Date(2021, 11, 1);       // first role: APU, December 2021
+    const INTERN_MONTHS = 8;                     // Texchem Aug–Nov 2023 (4) + MulahRewards Jan–Apr 2025 (4)
     const q = s => panel.querySelector(s);
     const days = (from, to) => Math.max(0, Math.floor((to - from) / 86400000));
     const fmt = n => n.toLocaleString('en-US');
     function tick() {
       const now = new Date();
       q('[data-k="sa"]').textContent = fmt(days(joined, now));
-      const d = days(firstJob, now);
-      q('[data-k="career"]').textContent = (d / 365.25).toFixed(1);
-      q('[data-k="career-days"]').textContent = fmt(d) + ' days';
+      // full-time at Huawei plus internships (Texchem 4 months, MulahRewards 4 months); part-time roles not counted
+      const hwMo = Math.floor(days(joined, now) / 30.44);
+      const total = hwMo + INTERN_MONTHS;
+      const yrs = Math.floor(total / 12), mo = total % 12;
+      q('[data-k="exp"]').innerHTML = (yrs ? yrs + '<small> yr</small> ' : '') + mo + '<small> mo</small>';
+      q('[data-k="hw-mo"]').textContent = hwMo + '\u00a0mo';
       const my = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000); // Malaysia is UTC+8
       const hh = String(my.getHours()).padStart(2, '0'), mm = String(my.getMinutes()).padStart(2, '0'), ss = String(my.getSeconds()).padStart(2, '0');
       q('[data-k="clock"]').textContent = `${hh}:${mm}:${ss}`;

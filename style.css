@@ -659,3 +659,4 @@ html.scene-open .pet, html.scene-open .nav { visibility: hidden; }
 html.pal-open, html.pal-open body { overflow: hidden; }
 .pal-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 90; padding: 10px 18px; border-radius: 999px;
   background: var(--sky); color: #04101f; font: 600 .9rem Inter, sans-serif; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .7); }
+.st-note.st-sub { margin-top: 2px; opacity: .8; }

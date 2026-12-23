@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -48,6 +48,7 @@
 
     <!-- Career as an architecture diagram -->
     <figure class="diagram" aria-label="Career path drawn as an architecture diagram">
+      <div class="scene3d" id="scene3d"><p class="scene-hint mono">drag to rotate</p></div>
       <svg viewBox="0 0 520 440" role="img" aria-label="Career path in Malaysia: APU, Texchem, Sunway and MulahRewards, then Huawei, where four certifications were earned">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
@@ -99,7 +100,7 @@
         <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite" path="M382 233 H404"/></circle>
         <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite" path="M382 327 H404"/></circle>
       </svg>
-      <figcaption class="mono">fig.1 — career path, drawn as an architecture diagram</figcaption>
+      <figcaption class="mono">fig.1 — career path in 3D · certifications orbit the Huawei role</figcaption>
     </figure>
   </section>
 
@@ -213,7 +214,13 @@
         <div class="job-body">
           <h3>Solutions Architect</h3>
           <p class="org">Huawei · Full-time · Malaysia · On-site</p>
-          <div class="tags"><span>High-Level Design</span><span>Cloud Computing</span></div>
+          <ul>
+            <li>Translate business and technical requirements into high-level cloud solution designs on Huawei Cloud.</li>
+            <li>Recommend the right mix of compute, storage, networking and security services, with attention to availability and cost.</li>
+            <li>Prepare solution proposals, architecture diagrams and cost comparisons to support pre-sales engagements.</li>
+            <li>Work alongside sales and delivery teams from first discussion through to implementation hand-over.</li>
+          </ul>
+          <div class="tags"><span>High-Level Design</span><span>Cloud Computing</span><span>Solution Proposals</span><span>Pre-sales</span></div>
           <div class="earned">
             <p class="earned-title">Certifications earned in this role</p>
             <ul class="earned-list">
@@ -396,6 +403,10 @@
   <span class="dim">Solutions Architect · Huawei · Malaysia</span>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script src="career3d.js?v=8" defer></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const filters = document.querySelectorAll('.filter');

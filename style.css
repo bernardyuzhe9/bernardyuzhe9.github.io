@@ -501,56 +501,29 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
   .scene-legend { font-size: .64rem; gap: 8px; }
 }
 
-/* ---- Nimbus, the scroll companion ---- */
-.nimbus { --p: 0; --s: 64px; position: fixed; right: 14px; bottom: 16px; z-index: 40; width: var(--s); height: var(--s); }
-.nimbus-bot { position: relative; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, .22), rgba(11, 18, 32, .9) 70%);
-  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, .7), 0 0 22px rgba(56, 189, 248, .25); }
-.nimbus-bot:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
-.nimbus-ring, .nimbus-body { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nimbus-ring { transform: rotate(-90deg); }
-.ring-bg { fill: none; stroke: rgba(56, 189, 248, .15); stroke-width: 5; }
-.ring-fg { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .15s linear; }
-.nimbus-body { padding: 10%; overflow: visible; }
-.nb-float { transform-origin: 50% 60%; animation: nb-bob 2.8s ease-in-out infinite; }
-.nb-light { fill: var(--amber); filter: drop-shadow(0 0 4px var(--amber)); animation: nb-glow 1.6s ease-in-out infinite; }
-.nb-eyes { transition: transform .2s ease; transform-origin: 50% 55%; }
-.nimbus.down .nb-eyes { transform: translateY(2.5px); }
-.nimbus.up .nb-eyes { transform: translateY(-2.5px); }
-.nb-eyes.blink { transform: scaleY(.12); }
-.nimbus.moving .nimbus-body { transform: rotate(var(--tilt, 0deg)); }
-.nimbus.down { --tilt: 6deg; } .nimbus.up { --tilt: -6deg; }
-.nimbus-body { transition: transform .25s ease; }
-.nimbus.hop .nimbus-bot { animation: nb-hop .55s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes nb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes nb-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@keyframes nb-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16px) scale(1.06); } 100% { transform: translateY(0); } }
-
-.nimbus-say {
-  position: absolute; right: calc(100% + 10px); bottom: 8px; width: max-content; max-width: min(230px, calc(100vw - 110px));
-  padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: #f8fbff; color: #0b1220;
-  font: 500 13px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .6);
-  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: right bottom; pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease;
-}
-.nimbus.talking .nimbus-say { opacity: 1; transform: none; }
-.nimbus-x {
-  position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--bg-2); color: var(--muted); font: 600 14px/1 Inter, sans-serif; cursor: pointer; opacity: 0; transition: opacity .2s;
-}
-.nimbus:hover .nimbus-x, .nimbus:focus-within .nimbus-x { opacity: 1; }
-@media (hover: none) { .nimbus-x { opacity: .85; } }
-
-/* wide screens: Nimbus rides down the right margin as you scroll */
-@media (min-width: 1360px) {
-  .nimbus { --s: 76px; bottom: auto; right: 22px; top: calc(12vh + var(--p) * (78vh - var(--s))); transition: top .35s cubic-bezier(.2, .7, .2, 1); }
-  .nimbus-say { bottom: auto; top: 10px; border-radius: 14px 4px 14px 14px; transform-origin: right top; }
-}
-@media (max-width: 640px) {
-  .nimbus { --s: 54px; right: 10px; bottom: 12px; }
-  .nimbus-say { font-size: 12px; padding: 8px 11px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nb-float, .nb-light { animation: none; }
-  .nimbus, .nimbus-body, .ring-fg { transition: none; }
-}
+/* ---- Nimbus, the page pet ---- */
+.pet { --face: 1; position: absolute; left: 0; top: 0; z-index: 30; width: 44px; height: 48px; cursor: pointer; will-change: transform; transition: opacity .16s; }
+.pet-svg { width: 100%; height: 100%; overflow: visible; transform: scaleX(var(--face)); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45)) drop-shadow(0 0 10px rgba(56, 189, 248, .28)); }
+.pet-body { transform-origin: 30px 58px; transition: transform .15s ease; }
+.pet-light { fill: var(--amber); filter: drop-shadow(0 0 3px var(--amber)); animation: pet-glow 1.6s ease-in-out infinite; }
+.leg { transform-box: fill-box; transform-origin: 50% 0; }
+.pet.blink .pet-eyes { transform: scaleY(.15); transform-origin: 31px 37px; transform-box: view-box; }
+.pet:not(.run):not(.air) .pet-body { animation: pet-breathe 2.6s ease-in-out infinite; }
+.pet.run .leg-l { animation: pet-step .26s linear infinite; }
+.pet.run .leg-r { animation: pet-step .26s linear infinite reverse; }
+.pet.run .pet-body { animation: pet-trot .26s ease-in-out infinite; }
+.pet.air .pet-body { transform: scale(.94, 1.08) rotate(-6deg); }
+.pet.air .leg-l { transform: rotate(28deg); } .pet.air .leg-r { transform: rotate(-22deg); }
+.pet.land .pet-body { transform: scale(1.14, .84); }
+.pet.hop .pet-body, .pet.happy .pet-body { animation: pet-hop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.pet.happy .pet-body { animation-iteration-count: 2; }
+.pet.poof { opacity: 0; }
+@keyframes pet-step { 0% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } 100% { transform: rotate(-28deg); } }
+@keyframes pet-trot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes pet-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+@keyframes pet-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16px) scale(.95, 1.06); } 100% { transform: translateY(0); } }
+@keyframes pet-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (max-width: 640px) { .pet { width: 36px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .pet *, .pet { animation: none !important; transition: none !important; } }
+.pet-toggle { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+.pet-toggle:hover { color: var(--text); }

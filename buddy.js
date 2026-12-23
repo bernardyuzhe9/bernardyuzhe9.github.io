@@ -38,6 +38,12 @@
           <ellipse cx="43" cy="42.5" rx="3" ry="1.8" fill="#fda4af" opacity=".8"/>
           <path class="mouth-smile" d="M28 42.5 Q31 45.5 34 42.5" fill="none" stroke="#0b1220" stroke-width="1.6" stroke-linecap="round"/>
           <ellipse class="mouth-o" cx="31" cy="44" rx="2" ry="2.4" fill="#0b1220"/>
+          <g class="face-zany">
+            <circle cx="24" cy="36.5" r="4.6" fill="#fff" stroke="#0b1220" stroke-width="1.4"/><circle class="zany-pupil" cx="25" cy="35.5" r="2" fill="#0b1220"/>
+            <path d="M34.5 34.5 L40.5 37.5 L34.5 40" fill="none" stroke="#0b1220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25.5 41.8 Q31 47.5 36.5 41.8 Z" fill="#0b1220"/>
+            <path d="M31.5 44.6 q2.6 0 2.6 2.8 q0 2.4 -2.4 2.4 q-2.4 0 -2.3 -2.6 Z" fill="#fb7185" stroke="#be123c" stroke-width=".6"/>
+          </g>
           <g class="eyes-happy" fill="none" stroke="#0b1220" stroke-width="1.8" stroke-linecap="round">
             <path d="M21.5 38 Q24.5 34 27.5 38"/><path d="M34.5 38 Q37.5 34 40.5 38"/>
           </g>
@@ -200,9 +206,10 @@
       zap() { el.classList.add('r-zap', 'f-wow'); fx('spark', 6, { motion: 'burst', spread: 80, gap: 25, size: 9 }); return 900; },
       shy() { el.classList.add('r-shy', 'f-happy'); return 1100; },
       dance() { el.classList.add('r-dance', 'f-happy'); fx('note', 4, { spread: 60, gap: 160 }); return 1400; },
-      dizzy() { el.classList.add('r-dizzy', 'f-dizzy'); fx('star', 5, { motion: 'orbit', gap: 0, size: 8 }); return 1700; }
+      dizzy() { el.classList.add('r-dizzy', 'f-dizzy'); fx('star', 5, { motion: 'orbit', gap: 0, size: 8 }); return 1700; },
+      zany() { el.classList.add('r-zany', 'f-zany'); fx('spark', 4, { spread: 70, gap: 120, size: 9 }); return 1500; }
     };
-    const order = ['love', 'spin', 'flip', 'rain', 'zap', 'shy', 'dance'];
+    const order = ['love', 'spin', 'flip', 'rain', 'zap', 'shy', 'dance', 'zany'];
     let last = '', clicks = [], reactT = 0, reacting = false;
     function clearReact() {
       el.className = el.className.split(' ').filter(c => !/^(r-|f-)/.test(c)).join(' ');

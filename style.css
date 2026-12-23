@@ -840,3 +840,13 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, bor
 [data-theme="light"] .ad-g.zpub { stroke: #16a34a; } [data-theme="light"] .ad-gl.zpub { color: #15803d; } [data-theme="light"] .ad-gl.zpub text:not(.ad-gs) { fill: #15803d; }
 [data-theme="light"] .ad-pill rect { fill: #16a34a; } [data-theme="light"] .ad-pill text { fill: #fff; }
 [data-theme="light"] .ad-pkt.xn { fill: #16a34a; }
+
+/* ---- Nimbus: zany 🤪 reaction ---- */
+.face-zany { display: none; }
+.pet.f-zany .face-zany { display: inline; }
+.pet.f-zany .pet-eyes, .pet.f-zany .mouth-smile, .pet.f-zany .mouth-o { display: none; }
+.pet.r-zany .pet-body { animation: pet-zany .3s ease-in-out 5; transform-origin: 30px 50px; }
+.pet.r-zany .zany-pupil { animation: zany-roll .6s linear infinite; transform-box: view-box; transform-origin: 24px 36.5px; }
+.pet.r-zany .leg-l { animation: pet-step .3s linear 5; } .pet.r-zany .leg-r { animation: pet-step .3s linear 5 reverse; }
+@keyframes pet-zany { 0%, 100% { transform: rotate(-14deg) translateY(0); } 50% { transform: rotate(14deg) translateY(-3px); } }
+@keyframes zany-roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }

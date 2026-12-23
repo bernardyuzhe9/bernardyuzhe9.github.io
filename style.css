@@ -461,13 +461,42 @@ main { padding: 0 clamp(20px, 5vw, 64px); max-width: 1240px; margin: 0 auto; }
   .lbl3d.accent b { font-size: 11.5px; }
 }
 
-.lbl3d.step { padding: 3px 8px; }
-.lbl3d.step b { display: inline; }
+.lbl3d.stop3d { padding: 3px 8px; }
+.lbl3d.stop3d b { display: inline; }
 .lbl3d i { font: normal 500 9.5px "JetBrains Mono", monospace; color: var(--muted); margin-left: 6px; }
-@media (max-width: 640px) { .lbl3d.step { padding: 2px 5px; } .lbl3d i { font-size: 8px; margin-left: 3px; } }
+@media (max-width: 640px) { .lbl3d.stop3d { padding: 2px 5px; } .lbl3d i { font-size: 8px; margin-left: 3px; } }
 @media (max-width: 480px) {
-  .lbl3d.step { padding: 2px 4px; border-radius: 6px; }
-  .lbl3d.step b { font-size: 9px; } .lbl3d i { font-size: 7.5px; margin-left: 2px; }
+  .lbl3d.stop3d { padding: 2px 4px; border-radius: 6px; }
+  .lbl3d.stop3d b { font-size: 9px; } .lbl3d i { font-size: 7.5px; margin-left: 2px; }
   .lbl3d.accent b { font-size: 10.5px; } .lbl3d.accent span, .lbl3d.orbit span { font-size: 7.5px; }
   .lbl3d.orbit b { font-size: 9.5px; } .lbl3d.zonelbl { font-size: 8px; }
+}
+
+/* ---- education vs work lanes ---- */
+.lbl3d.stop3d.k-edu { border-color: rgba(167, 139, 250, .6); box-shadow: 0 0 16px rgba(167, 139, 250, .22); }
+.lbl3d.stop3d.k-edu i { color: #c4b5fd; }
+.lbl3d.stop3d.k-work i { color: #7dd3fc; }
+.lbl3d.lanelbl { background: none; border: 0; box-shadow: none; padding: 0; font: 600 10px "JetBrains Mono", monospace; letter-spacing: .04em; }
+.lbl3d.lanelbl.k-edu { color: #a78bfa; }
+.lbl3d.lanelbl.k-work { color: #38bdf8; }
+.scene-legend { position: absolute; left: 12px; top: 10px; z-index: 2; display: flex; gap: 12px; pointer-events: none;
+  font: 500 .72rem Inter, system-ui, sans-serif; color: var(--muted); }
+.scene-legend .lg::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.scene-legend .lg-edu::before { background: #a78bfa; }
+.scene-legend .lg-work::before { background: #4b74b8; border: 1px solid #38bdf8; }
+.scene-legend .lg-hw::before { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+
+.lbl3d.stop3d b { display: block; }
+.lbl3d.stop3d i { display: block; margin-left: 0; }
+
+.lbl3d.stop3d { padding: 3px 7px; }
+.lbl3d.stop3d b { font-size: 10.5px; }
+.lbl3d.stop3d i { font-size: 8.5px; }
+@media (max-width: 520px) {
+  .lbl3d.stop3d { padding: 2px 4px; }
+  .lbl3d.stop3d b { font-size: 8.5px; } .lbl3d.stop3d i { font-size: 7px; }
+  .lbl3d.accent b { font-size: 10px; } .lbl3d.accent span { font-size: 7px; }
+  .lbl3d.orbit b { font-size: 9px; } .lbl3d.orbit span { font-size: 7px; }
+  .lbl3d.lanelbl { font-size: 8.5px; }
+  .scene-legend { font-size: .64rem; gap: 8px; }
 }

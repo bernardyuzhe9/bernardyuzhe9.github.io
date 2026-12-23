@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -48,7 +48,7 @@
 
     <!-- Career as an architecture diagram -->
     <figure class="diagram" aria-label="Career path drawn as an architecture diagram">
-      <div class="scene3d" id="scene3d"><p class="scene-hint mono">drag to rotate</p></div>
+      <div class="scene3d" id="scene3d"><p class="scene-legend"><span class="lg lg-edu">Education</span><span class="lg lg-work">Work</span><span class="lg lg-hw">Huawei</span></p><p class="scene-hint mono">drag to rotate</p></div>
       <svg viewBox="0 0 520 440" role="img" aria-label="Career path in Malaysia: APU, Texchem, Sunway and MulahRewards, then Huawei, where four certifications were earned">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/></marker>
@@ -100,7 +100,7 @@
         <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite" path="M382 233 H404"/></circle>
         <circle r="3" class="pkt amber"><animateMotion dur="1.6s" begin=".9s" repeatCount="indefinite" path="M382 327 H404"/></circle>
       </svg>
-      <figcaption class="mono">fig.1 — career path in 3D · certifications orbit the Huawei role</figcaption>
+      <figcaption class="mono">fig.1 — education and work lanes leading to Huawei · certifications orbit the role</figcaption>
     </figure>
   </section>
 
@@ -406,7 +406,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
-<script src="career3d.js?v=8" defer></script>
+<script src="career3d.js?v=14" defer></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const filters = document.querySelectorAll('.filter');

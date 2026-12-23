@@ -22,7 +22,7 @@
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0b1220, 20, 38);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(-0.5, 8.8, 20.8);
+  camera.position.set(-1.1, 15.6, 15.6);
 
   /* lights */
   scene.add(new THREE.AmbientLight(0x8fb4ff, 0.55));
@@ -30,7 +30,7 @@
   sun.position.set(5, 10, 6);
   scene.add(sun);
   const glow = new THREE.PointLight(SKY, 1.6, 12);
-  glow.position.set(3.6, 5.5, -0.8);
+  glow.position.set(3.7, 5.5, 0.1);
   scene.add(glow);
 
   /* floor grid */
@@ -60,61 +60,81 @@
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), dashed ? dashMat(0x4b6596) : edgeMat(0x34507f, 0.8));
     if (dashed) edges.computeLineDistances();
     mesh.add(edges);
-    label(name, 'zonelbl', new THREE.Vector3(x - w / 2 + 2.7, y + h + 0.02, z + d / 2 - 0.3));
+    label(name, 'zonelbl', new THREE.Vector3(x - 0.6, y + h + 0.02, z + d / 2 - 0.3));
     return mesh;
   }
 
-  function block(x, z, base, h, title, sub, accent) {
-    const geo = new THREE.BoxGeometry(1.35, h, 1.35);
+  const VIOLET = 0xa78bfa;
+  function block(x, z, base, h, title, sub, kind, w) {
+    const accent = kind === 'hw', edu = kind === 'edu';
+    w = w || 1.35;
+    const geo = new THREE.BoxGeometry(w, h, 1.35);
     const mat = new THREE.MeshStandardMaterial({
-      color: accent ? 0x0c2236 : NAVY, emissive: accent ? 0x0a3a5c : 0x0a1426,
+      color: accent ? 0x0c2236 : edu ? 0x1a1433 : NAVY,
+      emissive: accent ? 0x0a3a5c : edu ? 0x1c1240 : 0x0a1426,
       emissiveIntensity: accent ? 0.9 : 0.6, roughness: 0.35, metalness: 0.45
     });
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, base + h / 2, z);
     scene.add(m);
-    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat(accent ? SKY : 0x4b74b8, accent ? 1 : 0.85)));
-    // glowing cap
-    const cap = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), new THREE.MeshBasicMaterial({ color: accent ? SKY : 0x38bdf8, transparent: true, opacity: accent ? 0.35 : 0.14 }));
+    const line = accent ? SKY : edu ? VIOLET : 0x4b74b8;
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat(line, accent ? 1 : 0.9)));
+    const cap = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.35), new THREE.MeshBasicMaterial({ color: edu ? VIOLET : SKY, transparent: true, opacity: accent ? 0.35 : 0.16 }));
     cap.rotation.x = -Math.PI / 2;
     cap.position.y = h / 2 + 0.002;
     m.add(cap);
     const top = new THREE.Vector3(x, base + h, z);
-    label(accent ? '<b>' + title + '</b><span>' + sub + '</span>' : '<b>' + title + '</b><i>' + sub + '</i>', accent ? 'accent' : 'step', top.clone().add(new THREE.Vector3(0, 0.38, 0)));
+    label(accent ? '<b>' + title + '</b><span>' + sub + '</span>' : '<b>' + title + '</b><i>' + sub + '</i>',
+      accent ? 'accent' : 'stop3d k-' + kind, top.clone().add(new THREE.Vector3(0, 0.38, 0)));
     return top;
   }
 
-  /* region + subnet */
-  plate(13.2, 6.2, 0.12, -1.4, 0.3, 0, 0.35, true, 'career.region = "Malaysia"');
-  plate(4.4, 3.8, 0.22, 3.7, -0.7, 0.12, 0.55, true, 'cloud subnet · 2026');
-
-  /* the path, rising */
-  const stops = [
-    block(-6.6, 1.6, 0.12, 0.6, 'APU', '2021'),
-    block(-4.5, 1.1, 0.12, 1.2, 'Texchem', '2023'),
-    block(-2.4, 0.6, 0.12, 1.8, 'Sunway', '2024'),
-    block(-0.3, 0.1, 0.12, 2.4, 'MulahRewards', '2025'),
-  ];
-  const hwBase = 0.34, hwH = 3.6;
-  const hwTop = block(3.7, -0.7, hwBase, hwH, 'Huawei', 'solutions architect · 2026–', true);
-  stops.push(hwTop);
-
-  /* beams with travelling pulses */
-  const pulses = [];
-  for (let i = 0; i < stops.length - 1; i++) {
-    const a = stops[i], b = stops[i + 1];
-    const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(a.y, b.y) + 0.9;
-    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.025, 6, false), new THREE.MeshBasicMaterial({ color: SKY, transparent: true, opacity: 0.55 }));
-    scene.add(tube);
-    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: 0x9be3ff }));
-    scene.add(dot);
-    pulses.push({ curve, dot, offset: i * 0.22 });
+  function chain(stops, color, dotColor, lane) {
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = stops[i], b = stops[i + 1];
+      const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(a.y, b.y) + 0.8;
+      const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.025, 6, false), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6 })));
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), new THREE.MeshBasicMaterial({ color: dotColor }));
+      scene.add(dot);
+      pulses.push({ curve, dot, offset: i * 0.22 + lane * 0.5 });
+    }
   }
+
+  /* region + subnet */
+  plate(13.6, 9.0, 0.12, -1.6, 0.1, 0, 0.35, true, 'career.region = "Malaysia"');
+  plate(4.4, 4.0, 0.22, 3.7, 0.1, 0.12, 0.55, true, 'cloud subnet · 2026');
+
+  /* lane strips on the floor */
+  function lane(z, color, text, cls) {
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 1.9), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.07 }));
+    strip.rotation.x = -Math.PI / 2;
+    strip.position.set(-3.6, 0.13, z);
+    scene.add(strip);
+    label(text, 'lanelbl k-' + cls, new THREE.Vector3(0.6, 0.14, z + 0.2));
+  }
+  lane(-2.6, VIOLET, 'education', 'edu');
+  lane(2.6, SKY, 'work', 'work');
+
+  /* the two lanes */
+  const hwBase = 0.34, hwH = 3.6;
+  const hwTop = block(3.7, 0.1, hwBase, hwH, 'Huawei', 'solutions architect · 2026–', 'hw');
+  const pulses = [];
+  const edu = [
+    block(-5.6, -2.6, 0.12, 0.45, 'APU', 'diploma · 2021–23', 'edu', 1.9),
+    block(-1.2, -2.6, 0.12, 0.85, 'Sunway', 'degree · 2024–26', 'edu', 1.9),
+  ];
+  const work = [
+    block(-7.0, 2.6, 0.12, 0.7, 'APU', 'part-time · 2021–24', 'work'),
+    block(-4.2, 2.6, 0.12, 1.2, 'Texchem', 'intern · 2023', 'work'),
+    block(-1.4, 2.6, 0.12, 1.7, 'MulahRewards', 'intern · 2025', 'work'),
+  ];
+  chain(edu.concat([hwTop]), VIOLET, 0xd8ccff, 1);
+  chain(work.concat([hwTop]), SKY, 0x9be3ff, 0);
 
   /* certifications orbiting the Huawei tower */
   const ring = new THREE.Group();
-  ring.position.set(3.7, hwBase + hwH + 1.9, -0.7);
+  ring.position.set(3.7, hwBase + hwH + 1.9, 0.1);
   scene.add(ring);
   const R = 1.6;
   const orbit = new THREE.Mesh(new THREE.TorusGeometry(R, 0.012, 8, 96), new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: 0.7 }));
@@ -138,12 +158,12 @@
   });
   // beam from tower to ring
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.9, 8), new THREE.MeshBasicMaterial({ color: AMBER, transparent: true, opacity: 0.6 }));
-  beam.position.set(3.7, hwBase + hwH + 0.95, -0.7);
+  beam.position.set(3.7, hwBase + hwH + 0.95, 0.1);
   scene.add(beam);
-  label('<span>earned at Huawei</span><b>AWS ×2 · HCIA · HCIP</b>', 'orbit', new THREE.Vector3(3.7, hwBase + hwH + 3.25, -0.7));
+  label('<span>earned at Huawei</span><b>AWS ×2 · HCIA · HCIP</b>', 'orbit', new THREE.Vector3(3.7, hwBase + hwH + 3.25, 0.1));
 
   /* controls */
-  const target = new THREE.Vector3(-0.5, 3.3, 0);
+  const target = new THREE.Vector3(-1.1, 2.2, -0.5);
   let controls = null;
   if (THREE.OrbitControls) {
     controls = new THREE.OrbitControls(camera, labels.domElement);
@@ -152,8 +172,8 @@
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.minPolarAngle = 0.55;
-    controls.maxPolarAngle = 1.25;
+    controls.minPolarAngle = 0.5;
+    controls.maxPolarAngle = 1.15;
     controls.minAzimuthAngle = -0.6;
     controls.maxAzimuthAngle = 0.6;
     controls.autoRotate = !reduce;
@@ -163,6 +183,7 @@
     camera.lookAt(target);
   }
   let dir = 1;
+  const baseDist = camera.position.distanceTo(target);
 
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -170,6 +191,10 @@
     renderer.setSize(w, h, false);
     labels.setSize(w, h);
     camera.aspect = w / h;
+    // pull back on narrow screens so the whole scene fits
+    const want = w < 520 ? baseDist * 1.16 : baseDist;
+    const off = camera.position.clone().sub(target);
+    camera.position.copy(target).add(off.setLength(want));
     camera.updateProjectionMatrix();
     render();
   }

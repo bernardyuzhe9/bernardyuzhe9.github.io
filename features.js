@@ -124,7 +124,8 @@
     { g: 'Actions', t: 'Copy email address', k: 'copy email clipboard', run: () => navigator.clipboard && navigator.clipboard.writeText('bernardyuzhe9@gmail.com').then(() => toast('Email copied')) },
     { g: 'Actions', t: 'Open LinkedIn', k: 'linkedin profile social', run: () => open('https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/', '_blank', 'noopener') },
     { g: 'Actions', t: 'Save contact to phone', k: 'vcard contact phone save', run: () => { location.href = 'bernard-ong-yuzhe.vcf'; } },
-    { g: 'Actions', t: 'Open 3D career path full screen', k: '3d career path expand diagram', run: () => { scrollTo({ top: 0 }); const b = document.querySelector('.scene-expand'); if (b) b.click(); } },
+    { g: 'Jump to', t: '3D certification showcase', k: '3d certs badges spin showcase', run: go('cert3d') },
+    { g: 'Jump to', t: 'Career architecture diagram', k: 'career path diagram architecture hld', run: () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) },
     { g: 'Actions', t: 'Switch light / dark mode', k: 'theme light dark mode night day', run: () => toggleTheme() },
     { g: 'Actions', t: 'Hide or show Nimbus', k: 'nimbus pet mascot buddy', run: () => { const b = document.getElementById('nimbus-toggle'); if (b) b.click(); } },
   ];

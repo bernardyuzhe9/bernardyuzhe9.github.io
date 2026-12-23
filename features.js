@@ -80,6 +80,26 @@
     setInterval(tick, 1000);
   }
 
+  /* ---------- 0. Light / dark mode ---------- */
+  const root = document.documentElement, tbtn = document.getElementById('theme-btn');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t, save) {
+    root.classList.add('theme-anim');
+    root.setAttribute('data-theme', t);
+    if (save) try { localStorage.setItem('theme', t); } catch (e) {}
+    if (tbtn) tbtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f7fb' : '#0b1220');
+    setTimeout(() => root.classList.remove('theme-anim'), 400);
+  }
+  const toggleTheme = () => applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  applyTheme(root.getAttribute('data-theme') || 'dark', false);
+  if (tbtn) tbtn.addEventListener('click', toggleTheme);
+  // follow the device setting until the visitor picks one
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) {}
+    if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
+  });
+
   /* ---------- 3. Command palette ---------- */
   const go = id => () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
   const filterCerts = f => () => {
@@ -105,6 +125,7 @@
     { g: 'Actions', t: 'Open LinkedIn', k: 'linkedin profile social', run: () => open('https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/', '_blank', 'noopener') },
     { g: 'Actions', t: 'Save contact to phone', k: 'vcard contact phone save', run: () => { location.href = 'bernard-ong-yuzhe.vcf'; } },
     { g: 'Actions', t: 'Open 3D career path full screen', k: '3d career path expand diagram', run: () => { scrollTo({ top: 0 }); const b = document.querySelector('.scene-expand'); if (b) b.click(); } },
+    { g: 'Actions', t: 'Switch light / dark mode', k: 'theme light dark mode night day', run: () => toggleTheme() },
     { g: 'Actions', t: 'Hide or show Nimbus', k: 'nimbus pet mascot buddy', run: () => { const b = document.getElementById('nimbus-toggle'); if (b) b.click(); } },
   ];
 

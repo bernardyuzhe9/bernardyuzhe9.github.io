@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // pick the theme before the page paints: saved choice, else the device setting
+  (function () { try { var t = localStorage.getItem('theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); } })();
+</script>
+<meta name="theme-color" content="#0b1220">
 <title>Bernard Ong Yuzhe — Solutions Architect</title>
 <meta name="description" content="Bernard Ong Yuzhe — Solutions Architect at Huawei, Malaysia. HCIP Cloud Service Solutions Architect, AWS Certified Cloud and AI Practitioner.">
 <meta property="og:title" content="Bernard Ong Yuzhe — Solutions Architect at Huawei">
@@ -13,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -25,6 +32,7 @@
     <a href="#certifications">Certifications</a>
     <a href="#education">Education</a>
     <a href="#card">Contact</a>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to light mode"><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 1.8v2.2M10 16v2.2M1.8 10h2.2M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></g></svg></button>
     <button type="button" class="pal-open-btn" aria-label="Open command palette"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13 L17.5 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="pal-key">Ctrl K</span></button>
     <a href="Bernard-Ong-Yuzhe-Resume.pdf" download class="btn btn-small">Resume ↓</a>
   </nav>
@@ -438,7 +446,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script src="career3d.js?v=18" defer></script>
 <script src="buddy.js?v=4" defer></script>
-<script src="features.js?v=4" defer></script>
+<script src="features.js?v=5" defer></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const filters = document.querySelectorAll('.filter');

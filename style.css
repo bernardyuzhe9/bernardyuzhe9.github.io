@@ -675,3 +675,81 @@ html.pal-open, html.pal-open body { overflow: hidden; }
 .edu-extra img { width: 26px; height: 26px; border-radius: 50%; }
 .edu-extra b { color: var(--text); font-weight: 600; }
 @media (max-width: 640px) { .org-logo { width: 44px; height: 44px; } .job-head { gap: 10px; align-items: flex-start; } }
+
+/* =========================================================
+   LIGHT MODE  (dark mode is the default look above)
+   ========================================================= */
+.theme-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, transform .3s; }
+.theme-btn:hover { color: var(--text); border-color: var(--sky); }
+.theme-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.theme-btn svg { width: 17px; height: 17px; }
+.theme-btn .i-sun { display: none; }
+[data-theme="light"] .theme-btn .i-sun { display: block; }
+[data-theme="light"] .theme-btn .i-moon { display: none; }
+@media (max-width: 640px) { .nav nav .theme-btn { display: inline-grid; width: 40px; height: 40px; } }
+html.theme-anim, html.theme-anim * { transition: background-color .35s ease, border-color .35s ease, color .35s ease !important; }
+
+/* things that stay dark in both modes (screens and the name card) keep the dark palette */
+.scene3d, .diagram.full, .flip, .nimbus-say {
+  --text: #e6edf7; --muted: #94a3b8; --sky: #38bdf8; --amber: #f59e0b; --line: #1f2a44; --bg: #0b1220; --bg-2: #111a2e;
+}
+
+[data-theme="light"] {
+  --bg: #f5f7fb;
+  --bg-2: #ffffff;
+  --line: #dbe2ee;
+  --text: #0f172a;
+  --muted: #55627a;
+  --sky: #0277bd;
+  --amber: #b45309;
+  color-scheme: light;
+}
+[data-theme="light"] body { background: var(--bg); }
+[data-theme="light"] .grid-bg { opacity: .7; }
+[data-theme="light"] .nav { background: rgba(245, 247, 251, .86); }
+[data-theme="light"] .btn, [data-theme="light"] .filter.active, [data-theme="light"] .pal-toast { color: #fff; }
+[data-theme="light"] .btn:hover { box-shadow: 0 10px 26px -10px rgba(2, 119, 189, .6); }
+[data-theme="light"] .btn-ghost { color: var(--text); }
+[data-theme="light"] .hl { color: var(--sky); }
+
+/* cards get a soft shadow instead of glowing borders */
+[data-theme="light"] .card, [data-theme="light"] .cert, [data-theme="light"] .edu-card, [data-theme="light"] .stack-group,
+[data-theme="light"] .dl, [data-theme="light"] .subrole, [data-theme="light"] .earned, [data-theme="light"] .strip,
+[data-theme="light"] .status, [data-theme="light"] .diagram {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px -16px rgba(15, 23, 42, .18);
+}
+[data-theme="light"] .diagram { background: linear-gradient(180deg, #ffffff, #eef3fa); }
+[data-theme="light"] .cert.featured { background: linear-gradient(120deg, rgba(220, 38, 38, .07), #ffffff 55%); border-color: rgba(220, 38, 38, .35); }
+[data-theme="light"] .badge.huawei { background: rgba(220, 38, 38, .1); color: #c81e1e; }
+[data-theme="light"] .badge.aws { background: rgba(180, 83, 9, .1); }
+[data-theme="light"] .badge.matlab { background: rgba(2, 119, 189, .1); }
+[data-theme="light"] .level { background: rgba(15, 23, 42, .04); border-color: var(--line); }
+[data-theme="light"] .tags span { background: #f1f4f9; }
+[data-theme="light"] .tags.strong span { background: rgba(2, 119, 189, .07); border-color: rgba(2, 119, 189, .35); }
+[data-theme="light"] .award { background: rgba(180, 83, 9, .1); }
+[data-theme="light"] .status { background: linear-gradient(180deg, #ffffff, #f7f9fc); }
+[data-theme="light"] .st-ok { color: #15803d; }
+[data-theme="light"] .st-bars i { box-shadow: none; }
+[data-theme="light"] .edu-photo figcaption { color: #e6edf7; }
+[data-theme="light"] .org-logo img, [data-theme="light"] .edu-logo, [data-theme="light"] .badge-img[src$=".png"]:not([src*="aws"]),
+[data-theme="light"] .earned-list img, [data-theme="light"] .edu-extra img { box-shadow: 0 0 0 1px var(--line); border-radius: 50%; }
+[data-theme="light"] .badge-img, [data-theme="light"] .edu-logo { filter: drop-shadow(0 6px 12px rgba(15, 23, 42, .18)); }
+[data-theme="light"] .cert.holo::after { mix-blend-mode: multiply; opacity: 0; }
+[data-theme="light"] .cert.holo.holo-on::after { opacity: .55; }
+@media (hover: none) { [data-theme="light"] .cert.holo::after { opacity: .3; } }
+[data-theme="light"] .cert.holo.holo-on { box-shadow: 0 24px 50px -24px rgba(2, 119, 189, .4); }
+[data-theme="light"] .filter { background: #fff; }
+[data-theme="light"] .pal-open-btn { background: #fff; }
+[data-theme="light"] .palette { background: rgba(15, 23, 42, .28); }
+[data-theme="light"] .pal-box { background: rgba(255, 255, 255, .98); border-color: rgba(2, 119, 189, .35); box-shadow: 0 30px 80px -20px rgba(15, 23, 42, .35); }
+[data-theme="light"] .pal-search input::placeholder { color: #8a96ab; }
+[data-theme="light"] .pal-item.sel { background: rgba(2, 119, 189, .1); }
+[data-theme="light"] .palette kbd { background: #f1f4f9; }
+[data-theme="light"] .timeline::before { opacity: .9; }
+[data-theme="light"] .job::before { background: var(--bg); }
+[data-theme="light"] .pet-svg { filter: drop-shadow(0 4px 6px rgba(15, 23, 42, .25)) drop-shadow(0 0 1px rgba(2, 119, 189, .6)); }
+[data-theme="light"] .footer { border-top-color: var(--line); }
+[data-theme="light"] .g, [data-theme="light"] .edu-photo { box-shadow: 0 10px 28px -16px rgba(15, 23, 42, .3); }
+[data-theme="light"] .filter.active { background: var(--sky); border-color: var(--sky); color: #fff; }
+.flip .nc, .scene3d { color: var(--text); }

@@ -9,6 +9,15 @@
    ===================================================================== */
 window.PROJECTS = [
   {
+    name: 'Stopgap',
+    status: 'live',
+    year: '2026',
+    summary: 'Twelve quick games for the train or bus, from a one-minute tap game to sudoku, styled as a 1930s night train. Works offline, with no sign-up or tracking.',
+    tags: ['Game', 'JavaScript', 'Offline', 'Web app'],
+    cover: 'img/projects-stopgap.jpg',
+    links: { live: 'https://bernardyuzhe9.github.io/minigames/', code: 'https://github.com/bernardyuzhe9/minigames' }
+  },
+  {
     name: 'ThereBy',
     status: 'live',
     year: '2026',

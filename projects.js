@@ -10,12 +10,12 @@
 window.PROJECTS = [
   {
     name: 'ThereBy',
-    status: 'building',
+    status: 'live',
     year: '2026',
-    summary: 'Details coming soon.',
-    tags: [],
-    cover: '',
-    links: {}
+    summary: 'Know when you\'ll be there. Arrival time, every step and the fare for train trips across Malaysia, plus live line status, with no accounts or trackers.',
+    tags: ['Web app', 'JavaScript', 'Open data', 'Transport'],
+    cover: 'img/projects-thereby.jpg',
+    links: { live: 'https://bernardyuzhe9.github.io/ThereBy/', code: 'https://github.com/bernardyuzhe9/ThereBy' }
   }
 ];
 

@@ -112,7 +112,7 @@
     { g: 'Jump to', t: 'Experience', k: 'work jobs huawei texchem mulahrewards apu', run: go('experience') },
     { g: 'Jump to', t: 'Certifications', k: 'certs badges hcip hcia aws', run: go('certifications') },
     { g: 'Jump to', t: 'Education', k: 'sunway apu degree diploma cgpa university', run: go('education') },
-    { g: 'Jump to', t: 'Skills', k: 'skills tools python sql cloud', run: go('skills') },
+    { g: 'Jump to', t: 'Side projects', k: 'projects side thereby build lab', run: go('projects') },
     { g: 'Jump to', t: 'Photos', k: 'life gallery switzerland alps', run: go('life') },
     { g: 'Jump to', t: 'Name card & contact', k: 'contact name card connect', run: go('card') },
     { g: 'Jump to', t: 'Back to top', k: 'home top start', run: () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) },

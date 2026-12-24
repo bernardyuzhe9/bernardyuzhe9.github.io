@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -322,18 +322,15 @@
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section">
+  <!-- SIDE PROJECTS -->
+  <section id="projects" class="section">
     <div class="section-head">
-      <p class="eyebrow mono">// skills</p>
-      <h2>Skills &amp; tools</h2>
+      <p class="eyebrow mono">// side_projects</p>
+      <h2>Side projects</h2>
+      <p class="section-note">Things I design and build outside my day job, from small experiments to full products.</p>
     </div>
-    <div class="stack">
-      <div class="stack-group"><h4 class="mono">cloud &amp; architecture</h4><div class="tags"><span>High-Level Design</span><span>Cloud Computing</span><span>Cloud Services</span><span>Huawei Cloud</span><span>Amazon Web Services (AWS)</span><span>AI and ML on AWS</span></div></div>
-      <div class="stack-group"><h4 class="mono">software</h4><div class="tags"><span>Python</span><span>PHP</span><span>SQL</span><span>Apps Script</span><span>HTML/CSS/JS</span><span>Web Development</span><span>Web Design</span><span>Software Maintenance</span></div></div>
-      <div class="stack-group"><h4 class="mono">data &amp; automation</h4><div class="tags"><span>Data Visualization</span><span>Google Sheets</span><span>Make.com</span><span>Metabase</span></div></div>
-      <div class="stack-group"><h4 class="mono">management</h4><div class="tags"><span>Software Project Management</span><span>Project Management</span><span>Logistics Management</span><span>Web Content Management</span><span>Social Media Management</span></div></div>
-    </div>
+    <div class="proj-filters" id="proj-filters" role="group" aria-label="Filter side projects" hidden></div>
+    <div class="proj-grid" id="proj-list"></div>
   </section>
 
   <!-- GALLERY -->
@@ -410,8 +407,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="certs3d.js?v=3" defer></script>
-<script src="buddy.js?v=5" defer></script>
-<script src="features.js?v=6" defer></script>
+<script src="projects.js?v=1" defer></script>
+<script src="buddy.js?v=6" defer></script>
+<script src="features.js?v=7" defer></script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const filters = document.querySelectorAll('.filter');
@@ -426,7 +424,7 @@
   flip.addEventListener('click', toggle);
   flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
-  document.querySelectorAll('.section, .cert, .job, .edu-card, .edu-photo, .g, .dl, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.section, .cert, .job, .edu-card, .edu-photo, .g, .dl, .proj, .strip div').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 </script>
 </body>
 </html>

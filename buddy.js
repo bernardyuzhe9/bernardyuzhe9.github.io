@@ -57,7 +57,7 @@
       </svg>`;
     document.body.appendChild(el);
 
-    const SEL = 'h1, h2, .cert:not([hidden]), .job-body > h3, .subrole, .edu-card, .edu-photo, .dl, .stack-group, .g, .strip div, .diagram, .flip, .filters, .earned, .facts li, .lead';
+    const SEL = 'h1, h2, .cert:not([hidden]), .job-body > h3, .subrole, .edu-card, .edu-photo, .dl, .proj, .g, .strip div, .diagram, .flip, .filters, .earned, .facts li, .lead';
     let plats = [], cur = null, x = 0, y = 0, face = 1;
     let busy = false, raf = 0, idleT = 0, alive = true;
     const W = () => el.offsetWidth || 44;

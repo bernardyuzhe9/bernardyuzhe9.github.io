@@ -850,3 +850,13 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, bor
 .pet.r-zany .leg-l { animation: pet-step .3s linear 5; } .pet.r-zany .leg-r { animation: pet-step .3s linear 5 reverse; }
 @keyframes pet-zany { 0%, 100% { transform: rotate(-14deg) translateY(0); } 50% { transform: rotate(14deg) translateY(-3px); } }
 @keyframes zany-roll { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* Now studying strip in Certifications */
+.studying { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto; gap: 24px; align-items: center; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); }
+.studying h3 { font-size: 1.35rem; margin: 4px 0 6px; }
+.studying p:not(.eyebrow) { color: var(--muted); font-size: .96rem; }
+.studying ul { list-style: none; display: grid; gap: 10px; }
+.studying li { display: flex; align-items: center; gap: 12px; }
+.studying li b { font-weight: 500; font-size: .8rem; margin-left: 6px; white-space: nowrap; }
+@media (max-width: 960px) { .studying { grid-template-columns: 1fr; } .studying .btn { justify-self: start; } }
+.studying .eyebrow { margin-bottom: 4px; }

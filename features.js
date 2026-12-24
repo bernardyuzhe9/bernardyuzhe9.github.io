@@ -120,6 +120,7 @@
     { g: 'Certifications', t: 'Show AWS certifications', k: 'aws amazon practitioner', run: filterCerts('aws') },
     { g: 'Certifications', t: 'Show all certifications', k: 'all certs', run: filterCerts('all') },
     { g: 'Actions', t: 'Download resume (PDF)', k: 'cv resume pdf download', run: download },
+    { g: 'Actions', t: 'Open study notes', k: 'notes study exam revision hcie aws learning', run: () => { location.href = '/study-notes/'; } },
     { g: 'Actions', t: 'Email Bernard', k: 'mail email contact message', run: () => { location.href = 'mailto:bernardyuzhe9@gmail.com'; } },
     { g: 'Actions', t: 'Copy email address', k: 'copy email clipboard', run: () => navigator.clipboard && navigator.clipboard.writeText('bernardyuzhe9@gmail.com').then(() => toast('Email copied')) },
     { g: 'Actions', t: 'Open LinkedIn', k: 'linkedin profile social', run: () => open('https://www.linkedin.com/in/bernard-ong-yuzhe-661a60273/', '_blank', 'noopener') },

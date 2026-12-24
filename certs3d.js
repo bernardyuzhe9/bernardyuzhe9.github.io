@@ -11,6 +11,7 @@
   const certs = [
     { name: 'HCIP · Cloud Service Solutions Architect', meta: 'Huawei · Professional · Nov 2026', img: 'img/badges/huawei-hcip-official.png', issuer: 'huawei', color: 0xe11d48, shape: 'coin' },
     { name: 'HCIA · Cloud Service', meta: 'Huawei · Associate · Oct 2026', img: 'img/badges/huawei-hcia-official.png', issuer: 'huawei', color: 0xe11d48, shape: 'coin' },
+    { name: 'AWS Certified AI Business Strategist', meta: 'AWS · Foundational · Dec 2026', img: 'img/badges/aws-ai-business-strategist.png', issuer: 'aws', color: 0xf59e0b, shape: 'hex' },
     { name: 'AWS Certified AI Practitioner', meta: 'AWS · Practitioner · Aug 2026', img: 'img/badges/aws-ai-practitioner.png', issuer: 'aws', color: 0xf59e0b, shape: 'hex' },
     { name: 'AWS Certified Cloud Practitioner', meta: 'AWS · Practitioner · Jul 2026', img: 'img/badges/aws-cloud-practitioner.png', issuer: 'aws', color: 0xf59e0b, shape: 'hex' },
     { name: 'MATLAB Onramp', meta: 'MathWorks · during studies at Sunway · Jun 2025', img: 'img/badges/matlab.png', issuer: 'matlab', color: 0x38bdf8, shape: 'coin' },
@@ -41,13 +42,13 @@
   ringA.rotation.x = 1.2; ringB.rotation.x = 1.9; ringB.rotation.y = 0.6;
   core.add(ringA, ringB);
   // floor halo + orbit track
-  const halo = new THREE.Mesh(new THREE.RingGeometry(3.0, 3.45, 96), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, side: THREE.DoubleSide }));
+  const halo = new THREE.Mesh(new THREE.RingGeometry(3.35, 3.8, 96), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, side: THREE.DoubleSide }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = -1.35; scene.add(halo);
-  const track = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.01, 6, 128), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.35 }));
+  const track = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.01, 6, 128), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.35 }));
   track.rotation.x = Math.PI / 2; scene.add(track);
 
   /* the badges */
-  const R = 3.25;
+  const R = 3.6;
   const ring = new THREE.Group(); scene.add(ring);
   const loader = new THREE.TextureLoader();
   const coins = certs.map((c, i) => {

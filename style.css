@@ -897,3 +897,6 @@ html.theme-anim, html.theme-anim * { transition: background-color .35s ease, bor
 @media (max-width: 960px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .proj-next { display: none; } }
+@media (max-width: 640px) { .nav { gap: 10px; } .nav nav { gap: 8px; } .nav .logo { min-width: 0; } }
+@media (max-width: 640px) { .nav .btn-small { white-space: nowrap; padding: 8px 14px; } .logo-mark { flex: none; } .nav .logo { gap: 8px; font-size: 1rem; } }
+@media (max-width: 400px) { .nav .logo .dim { display: none; } }

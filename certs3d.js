@@ -9,7 +9,7 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const certs = [
-    { name: 'HCIP · Cloud Service Solutions Architect', meta: 'Huawei · Professional · Nov 2026', img: 'img/badges/huawei-hcip.png', issuer: 'huawei', color: 0xe11d48, shape: 'coin' },
+    { name: 'HCIP · Cloud Service Solutions Architect', meta: 'Huawei · Professional · Nov 2026', img: 'img/badges/huawei-hcip-hd.png', issuer: 'huawei', color: 0xe11d48, shape: 'coin' },
     { name: 'HCIA · Cloud Service', meta: 'Huawei · Associate · Oct 2026', img: 'img/badges/huawei-hcia.png', issuer: 'huawei', color: 0xe11d48, shape: 'coin' },
     { name: 'AWS Certified AI Practitioner', meta: 'AWS · Practitioner · Aug 2026', img: 'img/badges/aws-ai-practitioner.png', issuer: 'aws', color: 0xf59e0b, shape: 'hex' },
     { name: 'AWS Certified Cloud Practitioner', meta: 'AWS · Practitioner · Jul 2026', img: 'img/badges/aws-cloud-practitioner.png', issuer: 'aws', color: 0xf59e0b, shape: 'hex' },

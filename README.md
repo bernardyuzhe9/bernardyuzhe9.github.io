@@ -73,6 +73,10 @@ Browsers keep old copies for a while. Bump the version number on the file in `in
 | `scripts/` | `build-resume.mjs` |
 | `docs/` | Screenshots for this README |
 
+## Licence
+
+The **code** is MIT licensed, so feel free to reuse it as a template. My **photos, resume, certificates and personal text** are all rights reserved, and the company, university and certification **logos** belong to their owners. Details in [LICENSE](LICENSE).
+
 ## Credits
 
 Built with [three.js](https://threejs.org) and Google Fonts (Space Grotesk, Inter, JetBrains Mono). Company, university and certification logos belong to their owners and link to their official sites; certification badges come from Credly and my own certificates.
